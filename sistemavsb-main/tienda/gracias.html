@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>¡Gracias por tu compra! | SkinBri Shop</title>
+    <meta name="description" content="Recibimos tu pedido. Te escribiremos por WhatsApp para confirmarlo.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#fde8ef">
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tienda.css">
+</head>
+
+<body class="page-gracias">
+
+    <!-- EL HEADER SE INYECTA AQUÍ AUTOMÁTICAMENTE -->
+    <div id="site-header"></div>
+
+    <main class="thanks" id="contenido">
+
+        <!-- Pedido encontrado -->
+        <section class="th-card" id="th-ok" hidden aria-labelledby="th-title">
+            <div class="th-icon" aria-hidden="true">
+                <svg viewBox="0 0 52 52"><circle class="th-ring" cx="26" cy="26" r="23"/><path class="th-tick" d="M15 27l8 8 14-16"/></svg>
+            </div>
+            <p class="th-eyebrow">Pedido recibido</p>
+            <h1 id="th-title">¡Gracias por tu compra!</h1>
+            <p class="th-lead">Ya tenemos tu pedido. En unos minutos te escribiremos por WhatsApp para confirmarlo.</p>
+
+            <div class="th-code">
+                <span class="th-code-label">Tu código de seguimiento</span>
+                <strong id="th-code">—</strong>
+                <button type="button" class="th-copy" id="th-copy">Copiar código</button>
+            </div>
+
+            <dl class="th-summary" id="th-summary" hidden>
+                <div><dt>Estado</dt><dd id="th-status">—</dd></div>
+                <div><dt>Total</dt><dd id="th-total">—</dd></div>
+            </dl>
+
+            <ol class="th-steps">
+                <li><span class="th-num">1</span><div><strong>Confirmamos tu pedido</strong><p>Te escribimos por WhatsApp para validar tus datos.</p></div></li>
+                <li><span class="th-num">2</span><div><strong>Coordinamos el pago</strong><p>Te indicamos los medios de pago disponibles.</p></div></li>
+                <li><span class="th-num">3</span><div><strong>Preparamos y enviamos</strong><p>Te avisamos cuando salga y lo rastreas con tu código.</p></div></li>
+            </ol>
+
+            <div class="th-actions">
+                <a class="th-btn th-btn-dark" id="th-track" href="seguimiento.html">Rastrear mi pedido</a>
+                <a class="th-btn th-btn-light" id="th-wa" href="#" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+                <a class="th-btn th-btn-link" href="catalogo.html">Seguir comprando</a>
+            </div>
+        </section>
+
+        <!-- Sin código en la dirección -->
+        <section class="th-card" id="th-empty" hidden aria-labelledby="th-empty-title">
+            <p class="th-eyebrow">Pedido</p>
+            <h1 id="th-empty-title">No encontramos tu pedido</h1>
+            <p class="th-lead">Esta página se abre después de una compra. Si ya compraste, revisa tu WhatsApp o escribe tu código en la página de seguimiento.</p>
+            <div class="th-actions">
+                <a class="th-btn th-btn-dark" href="seguimiento.html">Ir a seguimiento</a>
+                <a class="th-btn th-btn-light" href="catalogo.html">Ver el catálogo</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- EL FOOTER SE INYECTA AQUÍ AUTOMÁTICAMENTE -->
+    
+    <!-- SCRIPTS EN ORDEN -->
+    <script src="js/header.js"></script>
+    <script src="js/footer.js"></script>
+    <script>
+        /* ===== PÁGINA GRACIAS ===== */
+        (() => {
+          'use strict';
+          const init = () => {
+            if (!document.getElementById('th-ok')) return; 
+
+            const DB_URL = 'https://basededatos-b8f89-default-rtdb.firebaseio.com'; 
+            const WHATSAPP = '51942571921';
+            const STATUS = { pending: 'Pendiente de confirmación', confirmed: 'Confirmado', preparing: 'Preparando tu pedido', transit: 'En camino', delivered: 'Entregado', cancelled: 'Cancelado' };
+            const $ = (id) => document.getElementById(id);
+            const code = (new URLSearchParams(location.search).get('codigo') || '').trim();
+
+            if (!/^[\w-]{3,40}$/.test(code)) { $('th-empty').hidden = false; return; }
+
+            $('th-ok').hidden = false;
+            $('th-code').textContent = code;
+            $('th-track').href = 'seguimiento.html?codigo=' + encodeURIComponent(code);
+            $('th-wa').href = 'https://wa.me/' + WHATSAPP + '?text=' +
+              encodeURIComponent('Hola SkinBri, acabo de hacer el pedido ' + code + '. Quedo atento(a) a la confirmación.');
+
+            const btn = $('th-copy');
+            btn.addEventListener('click', async () => {
+              try { await navigator.clipboard.writeText(code); }
+              catch (e) {
+                const t = document.createElement('textarea'); t.value = code; document.body.appendChild(t); t.select();
+                try { document.execCommand('copy'); } catch (x) { /* sin permiso */ } t.remove();
+              }
+              btn.textContent = '¡Copiado!';
+              setTimeout(() => { btn.textContent = 'Copiar código'; }, 2000);
+            });
+
+            fetch(DB_URL + '/orderTracking/' + encodeURIComponent(code) + '.json')
+              .then((r) => (r.ok ? r.json() : null))
+              .then((o) => {
+                if (!o) return;
+                $('th-status').textContent = STATUS[o.status] || 'En proceso';
+                $('th-total').textContent = 'S/ ' + (Number(o.total) || 0).toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                $('th-summary').hidden = false;
+              })
+              .catch(() => { /* sin conexión: la página sigue sin el resumen */ });
+          };
+          if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+        })();
+    </script>
+    
+</body>
+</html>

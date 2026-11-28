@@ -1,0 +1,1293 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Políticas y Términos | SkinBri Shop</title>
+    <meta name="description" content="Consulta las políticas de compra, envíos, entregas, cambios, devoluciones y privacidad de SkinBri Shop. Compra con información clara y confianza.">
+    <meta name="theme-color" content="#faf8f5">
+    <meta name="robots" content="index, follow">
+
+    <link rel="icon" href="logo.png" type="image/png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="tienda.css">
+
+    <style>
+        /* =====================================================
+           SKINBRI SHOP — POLÍTICAS Y TÉRMINOS
+           Diseño editorial · Legibilidad · Responsive
+        ===================================================== */
+
+        .page-politicas {
+            --pol-bg: #faf8f6;
+            --pol-paper: #fff;
+            --pol-ink: #282027;
+            --pol-text: #6f6870;
+            --pol-rose: #d65b8c;
+            --pol-dark: #ae3f70;
+            --pol-soft: #f9edf2;
+            --pol-line: #eee5e9;
+            --pol-serif: "Cormorant Garamond", Georgia, serif;
+            --pol-sans: "Inter", system-ui, sans-serif;
+
+            margin: 0;
+            background: var(--pol-bg);
+            color: var(--pol-ink);
+            font-family: var(--pol-sans);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        .page-politicas *,
+        .page-politicas *::before,
+        .page-politicas *::after {
+            box-sizing: border-box;
+        }
+
+        .page-politicas a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .page-politicas main {
+            display: block;
+        }
+
+        /* ==================== HERO ==================== */
+
+        .page-politicas .pol-hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: 112px 24px 94px;
+            text-align: center;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(247, 220, 231, .58), transparent 62%),
+                linear-gradient(180deg, #fff 0%, #faf8f6 100%);
+        }
+
+        .page-politicas .pol-hero::before,
+        .page-politicas .pol-hero::after {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            top: -180px;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 1px solid rgba(214, 91, 140, .09);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .page-politicas .pol-hero::before {
+            width: 540px;
+            height: 540px;
+        }
+
+        .page-politicas .pol-hero::after {
+            top: -135px;
+            width: 430px;
+            height: 430px;
+            border-color: rgba(214, 91, 140, .07);
+        }
+
+        .page-politicas .pol-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 19px;
+            color: var(--pol-dark);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+        }
+
+        .page-politicas .pol-eyebrow::before,
+        .page-politicas .pol-eyebrow::after {
+            content: "";
+            width: 27px;
+            height: 1px;
+            background: var(--pol-rose);
+        }
+
+        .page-politicas .pol-hero h1 {
+            margin: 0 0 19px;
+            color: var(--pol-ink);
+            font-family: var(--pol-serif);
+            font-size: clamp(54px, 7vw, 86px);
+            font-weight: 600;
+            line-height: .98;
+            letter-spacing: -.035em;
+        }
+
+        .page-politicas .pol-hero p {
+            max-width: 620px;
+            margin: 0 auto;
+            color: var(--pol-text);
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .page-politicas .pol-hero-line {
+            width: 46px;
+            height: 2px;
+            margin: 31px auto 0;
+            background: var(--pol-rose);
+        }
+
+        /* ==================== CONTENIDO ==================== */
+
+        .page-politicas .pol-content {
+            width: min(1160px, calc(100% - 64px));
+            margin: 0 auto;
+            padding: 38px 0 105px;
+        }
+
+        /* ==================== INTRODUCCIÓN ==================== */
+
+        .page-politicas .pol-intro {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto 65px;
+            padding: 24px 29px;
+            background: rgba(255,255,255,.76);
+            border: 1px solid rgba(234, 221, 228, .75);
+            border-radius: 4px 24px 4px 24px;
+            box-shadow: 0 12px 35px rgba(53, 35, 44, .025);
+        }
+
+        .page-politicas .pol-intro-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 48px;
+            width: 48px;
+            height: 48px;
+            color: var(--pol-dark);
+            background: var(--pol-soft);
+            border-radius: 50%;
+        }
+
+        .page-politicas .pol-intro-icon svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .page-politicas .pol-intro h2 {
+            margin: 0 0 7px;
+            color: var(--pol-ink);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .page-politicas .pol-intro p {
+            margin: 0;
+            color: var(--pol-text);
+            font-size: 14px;
+            line-height: 1.85;
+        }
+
+        /* ==================== DISTRIBUCIÓN ==================== */
+
+        .page-politicas .pol-layout {
+            display: grid;
+            grid-template-columns: 235px minmax(0, 1fr);
+            gap: 58px;
+            align-items: start;
+        }
+
+        /* ==================== ÍNDICE ==================== */
+
+        .page-politicas .pol-index {
+            position: sticky;
+            top: 30px;
+            padding: 10px 0;
+        }
+
+        .page-politicas .pol-index-label {
+            display: block;
+            margin-bottom: 15px;
+            color: var(--pol-dark);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+        }
+
+        .page-politicas .pol-index h2 {
+            margin: 0 0 23px;
+            color: var(--pol-ink);
+            font-family: var(--pol-serif);
+            font-size: 39px;
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .page-politicas .pol-index nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .page-politicas .pol-index a {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            padding: 12px 11px;
+            color: #746b73;
+            font-size: 12px;
+            line-height: 1.55;
+            text-decoration: none;
+            border-left: 2px solid transparent;
+            border-radius: 0 8px 8px 0;
+            transition: color .2s, background .2s, border-color .2s;
+        }
+
+        .page-politicas .pol-index a span {
+            flex: 0 0 21px;
+            color: #c68aa4;
+            font-family: var(--pol-serif);
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .page-politicas .pol-index a:hover,
+        .page-politicas .pol-index a:focus-visible {
+            color: var(--pol-dark);
+            background: rgba(249, 237, 242, .8);
+            border-left-color: var(--pol-rose);
+            outline: none;
+        }
+
+        .page-politicas .pol-index-note {
+            margin-top: 28px;
+            padding-top: 19px;
+            border-top: 1px solid var(--pol-line);
+            color: #817780;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* ==================== DOCUMENTO ==================== */
+
+        .page-politicas .pol-document {
+            min-width: 0;
+            padding: 62px 64px 45px;
+            background: var(--pol-paper);
+            border: 1px solid #f0e9ec;
+            border-radius: 3px 28px 3px 28px;
+            box-shadow: 0 24px 70px rgba(53, 35, 44, .045);
+        }
+
+        .page-politicas .pol-section {
+            scroll-margin-top: 35px;
+            margin: 0 0 48px;
+            padding: 0 0 43px;
+            border-bottom: 1px solid var(--pol-line);
+        }
+
+        .page-politicas .pol-section:last-of-type {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+
+        .page-politicas .pol-section-heading {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            margin-bottom: 23px;
+        }
+
+        .page-politicas .pol-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 46px;
+            width: 46px;
+            height: 46px;
+            color: var(--pol-dark);
+            background: var(--pol-soft);
+            border-radius: 50%;
+            font-family: var(--pol-serif);
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .page-politicas .pol-section h2 {
+            margin: 0;
+            color: var(--pol-ink);
+            font-family: var(--pol-serif);
+            font-size: 35px;
+            font-weight: 600;
+            line-height: 1.12;
+            letter-spacing: -.015em;
+        }
+
+        .page-politicas .pol-section p {
+            margin: 0 0 17px;
+            color: var(--pol-text);
+            font-size: 15px;
+            line-height: 1.95;
+        }
+
+        .page-politicas .pol-section ul {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 21px 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .page-politicas .pol-section li {
+            position: relative;
+            padding-left: 23px;
+            color: var(--pol-text);
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .page-politicas .pol-section li::before {
+            content: "";
+            position: absolute;
+            top: 11px;
+            left: 3px;
+            width: 6px;
+            height: 6px;
+            background: var(--pol-rose);
+            border-radius: 50%;
+        }
+
+        .page-politicas .pol-section strong {
+            color: var(--pol-ink);
+            font-weight: 600;
+        }
+
+        .page-politicas .pol-section a {
+            color: var(--pol-dark);
+            font-weight: 600;
+            text-decoration: underline;
+            text-decoration-color: rgba(174, 63, 112, .35);
+            text-underline-offset: 3px;
+            overflow-wrap: anywhere;
+        }
+
+        .page-politicas .pol-section a:hover {
+            text-decoration-color: var(--pol-dark);
+        }
+
+        /* ==================== NOTAS ==================== */
+
+        .page-politicas .pol-note {
+            margin-top: 24px;
+            padding: 19px 22px;
+            background: #fcf5f8;
+            border-left: 3px solid var(--pol-rose);
+            border-radius: 0 12px 12px 0;
+        }
+
+        .page-politicas .pol-note p {
+            margin: 0;
+            color: #71656d;
+            font-size: 14px;
+            line-height: 1.85;
+        }
+
+        /* ==================== ACTUALIZACIÓN ==================== */
+
+        .page-politicas .pol-updated {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 43px;
+            padding-top: 23px;
+            border-top: 1px solid var(--pol-line);
+        }
+
+        .page-politicas .pol-updated span {
+            color: #817780;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .page-politicas .pol-updated strong {
+            color: var(--pol-ink);
+            font-weight: 600;
+        }
+
+        /* ==================== CONTACTO FINAL ==================== */
+
+        .page-politicas .pol-help {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 35px;
+            overflow: hidden;
+            margin-top: 65px;
+            padding: 45px 50px;
+            background:
+                radial-gradient(ellipse at 90% 0%, rgba(214, 91, 140, .22), transparent 50%),
+                #292129;
+            color: #fff;
+            border-radius: 3px 30px 3px 30px;
+        }
+
+        .page-politicas .pol-help::after {
+            content: "";
+            position: absolute;
+            top: -105px;
+            right: 145px;
+            width: 240px;
+            height: 240px;
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .page-politicas .pol-help-copy {
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-politicas .pol-help-label {
+            display: block;
+            margin-bottom: 10px;
+            color: #e7a6c1;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+        }
+
+        .page-politicas .pol-help h2 {
+            margin: 0 0 10px;
+            color: #fff;
+            font-family: var(--pol-serif);
+            font-size: 40px;
+            font-weight: 600;
+        }
+
+        .page-politicas .pol-help p {
+            max-width: 500px;
+            margin: 0;
+            color: rgba(255,255,255,.76);
+            font-size: 14px;
+            line-height: 1.85;
+        }
+
+        .page-politicas .pol-help a {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            gap: 11px;
+            min-height: 51px;
+            padding: 0 25px;
+            background: #fff;
+            color: #342630;
+            border-radius: 2px 13px 2px 13px;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background .2s, color .2s, transform .2s;
+        }
+
+        .page-politicas .pol-help a:hover {
+            transform: translateY(-2px);
+            background: #f7e5ed;
+            color: var(--pol-dark);
+        }
+
+        .page-politicas .pol-help a svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* ==================== ACCESIBILIDAD ==================== */
+
+        .page-politicas a:focus-visible {
+            outline: 2px solid var(--pol-rose);
+            outline-offset: 4px;
+        }
+
+        .page-politicas .pol-section,
+        .page-politicas .pol-index,
+        .page-politicas .pol-intro,
+        .page-politicas .pol-help {
+            scroll-margin-top: 25px;
+        }
+
+        /* ==================== TABLET ==================== */
+
+        @media (max-width: 950px) {
+            .page-politicas .pol-layout {
+                grid-template-columns: 200px minmax(0, 1fr);
+                gap: 32px;
+            }
+
+            .page-politicas .pol-document {
+                padding: 45px 38px;
+            }
+
+            .page-politicas .pol-section h2 {
+                font-size: 31px;
+            }
+
+            .page-politicas .pol-section p,
+            .page-politicas .pol-section li {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .page-politicas .pol-content {
+                width: min(680px, calc(100% - 40px));
+            }
+
+            .page-politicas .pol-intro {
+                margin-bottom: 35px;
+            }
+
+            .page-politicas .pol-layout {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .page-politicas .pol-index {
+                position: static;
+                padding: 25px 26px;
+                background: #fff;
+                border: 1px solid var(--pol-line);
+                border-radius: 3px 20px 3px 20px;
+            }
+
+            .page-politicas .pol-index h2 {
+                margin-bottom: 17px;
+            }
+
+            .page-politicas .pol-index nav {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 4px 12px;
+            }
+
+            .page-politicas .pol-index-note {
+                margin-top: 17px;
+            }
+
+            .page-politicas .pol-document {
+                padding: 43px 38px;
+            }
+
+            .page-politicas .pol-help {
+                margin-top: 40px;
+            }
+        }
+
+        /* ==================== MÓVIL ==================== */
+
+        @media (max-width: 520px) {
+            .page-politicas .pol-hero {
+                padding: 76px 20px 65px;
+            }
+
+            .page-politicas .pol-eyebrow {
+                font-size: 10px;
+                letter-spacing: .16em;
+            }
+
+            .page-politicas .pol-hero h1 {
+                font-size: clamp(43px, 11.5vw, 58px);
+            }
+
+            .page-politicas .pol-hero p {
+                max-width: 360px;
+                font-size: 14px;
+                line-height: 1.8;
+            }
+
+            .page-politicas .pol-content {
+                width: calc(100% - 30px);
+                padding: 23px 0 70px;
+            }
+
+            .page-politicas .pol-intro {
+                align-items: flex-start;
+                gap: 13px;
+                margin-bottom: 28px;
+                padding: 19px 16px;
+                border-radius: 3px 17px 3px 17px;
+            }
+
+            .page-politicas .pol-intro-icon {
+                flex-basis: 38px;
+                width: 38px;
+                height: 38px;
+            }
+
+            .page-politicas .pol-intro-icon svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .page-politicas .pol-intro h2 {
+                font-size: 13px;
+            }
+
+            .page-politicas .pol-intro p {
+                font-size: 13px;
+                line-height: 1.8;
+            }
+
+            .page-politicas .pol-index {
+                padding: 22px 18px;
+            }
+
+            .page-politicas .pol-index h2 {
+                font-size: 33px;
+            }
+
+            .page-politicas .pol-index nav {
+                grid-template-columns: 1fr;
+                gap: 2px;
+            }
+
+            .page-politicas .pol-index a {
+                padding: 10px 8px;
+                font-size: 13px;
+            }
+
+            .page-politicas .pol-index-note {
+                font-size: 12px;
+            }
+
+            .page-politicas .pol-document {
+                padding: 34px 22px;
+                border-radius: 3px 19px 3px 19px;
+            }
+
+            .page-politicas .pol-section {
+                margin-bottom: 36px;
+                padding-bottom: 32px;
+            }
+
+            .page-politicas .pol-section-heading {
+                gap: 12px;
+                margin-bottom: 19px;
+            }
+
+            .page-politicas .pol-number {
+                flex-basis: 39px;
+                width: 39px;
+                height: 39px;
+                font-size: 19px;
+            }
+
+            .page-politicas .pol-section h2 {
+                font-size: 28px;
+            }
+
+            .page-politicas .pol-section p,
+            .page-politicas .pol-section li {
+                font-size: 14px;
+                line-height: 1.85;
+            }
+
+            .page-politicas .pol-section ul {
+                gap: 13px;
+            }
+
+            .page-politicas .pol-section li {
+                padding-left: 20px;
+            }
+
+            .page-politicas .pol-section li::before {
+                top: 10px;
+            }
+
+            .page-politicas .pol-note {
+                padding: 16px;
+            }
+
+            .page-politicas .pol-note p {
+                font-size: 13px;
+            }
+
+            .page-politicas .pol-updated {
+                flex-direction: column;
+                gap: 6px;
+                margin-top: 32px;
+            }
+
+            .page-politicas .pol-updated span {
+                font-size: 11px;
+            }
+
+            .page-politicas .pol-help {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 23px;
+                padding: 32px 23px;
+                border-radius: 3px 20px 3px 20px;
+            }
+
+            .page-politicas .pol-help h2 {
+                font-size: 34px;
+                line-height: 1.05;
+            }
+
+            .page-politicas .pol-help p {
+                font-size: 13px;
+            }
+
+            .page-politicas .pol-help a {
+                width: 100%;
+                min-height: 49px;
+                font-size: 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .page-politicas *,
+            .page-politicas *::before,
+            .page-politicas *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="page-politicas">
+
+    <div id="site-header"></div>
+
+    <main id="contenido">
+
+        <!-- HERO -->
+        <section class="pol-hero">
+            <div class="pol-eyebrow">Información importante</div>
+            <h1>Políticas y Términos</h1>
+            <p>
+                Queremos que compres con tranquilidad y tengas toda la
+                información necesaria. Conoce nuestras condiciones de compra,
+                envíos, cambios y protección de tus datos.
+            </p>
+            <div class="pol-hero-line"></div>
+        </section>
+
+        <!-- CONTENIDO -->
+        <section class="pol-content">
+
+            <!-- INTRODUCCIÓN -->
+            <div class="pol-intro">
+                <div class="pol-intro-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 16v-4"/>
+                        <path d="M12 8h.01"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2>Antes de realizar tu compra</h2>
+                    <p>
+                        Te recomendamos leer estas condiciones para conocer
+                        cómo gestionamos los pedidos y qué puedes hacer si
+                        necesitas asistencia. Estas políticas deben
+                        interpretarse de acuerdo con la legislación peruana
+                        vigente.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pol-layout">
+
+                <!-- ÍNDICE -->
+                <aside class="pol-index">
+                    <span class="pol-index-label">Guía de navegación</span>
+                    <h2>Contenido</h2>
+
+                    <nav aria-label="Índice de políticas">
+                        <a href="#compras"><span>01</span> Compras y pedidos</a>
+                        <a href="#envios"><span>02</span> Envíos y entregas</a>
+                        <a href="#cambios"><span>03</span> Cambios y devoluciones</a>
+                        <a href="#privacidad"><span>04</span> Privacidad y datos</a>
+                        <a href="#pagos"><span>05</span> Pagos y seguridad</a>
+                        <a href="#productos"><span>06</span> Productos y autenticidad</a>
+                        <a href="#responsabilidad"><span>07</span> Uso de productos</a>
+                        <a href="#contacto"><span>08</span> Atención al cliente</a>
+                    </nav>
+
+                    <p class="pol-index-note">
+                        Puedes seleccionar cualquier apartado para ir
+                        directamente a la información que necesitas.
+                    </p>
+                </aside>
+
+                <!-- DOCUMENTO -->
+                <article class="pol-document">
+
+                    <!-- 01 -->
+                    <section class="pol-section" id="compras">
+                        <div class="pol-section-heading">
+                            <span class="pol-number">01</span>
+                            <h2>Compras y pedidos</h2>
+                        </div>
+
+                        <p>
+                            En SkinBri Shop queremos ofrecerte una experiencia
+                            de compra clara y sencilla. Al realizar un pedido,
+                            es importante que revises los datos proporcionados
+                            antes de confirmar tu compra.
+                        </p>
+
+                        <ul>
+                            <li>
+                                <strong>Datos del pedido:</strong>
+                                El cliente debe proporcionar información
+                                correcta y completa para facilitar la
+                                preparación y entrega de su compra.
+                            </li>
+                            <li>
+                                <strong>Confirmación:</strong>
+                                La recepción de un pedido no significa
+                                necesariamente que el pago haya sido
+                                confirmado. La compra se procesa de acuerdo
+                                con la validación correspondiente.
+                            </li>
+                            <li>
+                                <strong>Disponibilidad:</strong>
+                                Los pedidos están sujetos a la disponibilidad
+                                de los productos. Si surge algún inconveniente,
+                                nos comunicaremos con el cliente.
+                            </li>
+                            <li>
+                                <strong>Modificaciones:</strong>
+                                Si necesitas corregir algún dato, comunícate
+                                con nosotros lo antes posible. Una vez
+                                despachado el pedido, los cambios de dirección
+                                pueden no ser posibles.
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- 02 -->
+                    <section class="pol-section" id="envios">
+                        <div class="pol-section-heading">
+                            <span class="pol-number">02</span>
+                            <h2>Envíos y entregas</h2>
+                        </div>
+
+                        <p>
+                            Trabajamos para que tus productos lleguen en
+                            buenas condiciones y dentro del plazo estimado.
+                            Actualmente, nuestras condiciones de envío son:
+                        </p>
+
+                        <ul>
+                            <li>
+                                <strong>Cobertura:</strong>
+                                Realizamos envíos a diferentes ciudades del
+                                Perú mediante agencias de transporte, como
+                                Olva Courier, Shalom u otros operadores
+                                disponibles según el destino.
+                            </li>
+                            <li>
+                                <strong>Preparación:</strong>
+                                Los pedidos se procesan generalmente en un
+                                plazo de 24 a 48 horas hábiles después de
+                                confirmar el pago.
+                            </li>
+                            <li>
+                                <strong>Tiempo de entrega:</strong>
+                                El plazo estimado es de 2 a 5 días hábiles,
+                                dependiendo de la ciudad, la agencia y las
+                                condiciones del transporte.
+                            </li>
+                            <li>
+                                <strong>Costo de envío:</strong>
+                                El importe se informa antes de finalizar la
+                                compra, según el destino y las condiciones
+                                aplicables.
+                            </li>
+                            <li>
+                                <strong>Envío gratuito:</strong>
+                                Ofrecemos envío gratis en compras mayores
+                                a S/ 150, de acuerdo con las condiciones
+                                y cobertura aplicables.
+                            </li>
+                            <li>
+                                <strong>Recepción:</strong>
+                                Recomendamos verificar el estado del paquete
+                                al recibirlo y comunicar cualquier incidencia
+                                lo antes posible.
+                            </li>
+                        </ul>
+
+                        <div class="pol-note">
+                            <p>
+                                Los tiempos indicados son estimados y pueden
+                                variar por factores ajenos a nuestra operación,
+                                como disponibilidad de transporte, feriados
+                                o condiciones climáticas.
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- 03 -->
+                    <section class="pol-section" id="cambios">
+                        <div class="pol-section-heading">
+                            <span class="pol-number">03</span>
+                            <h2>Cambios y devoluciones</h2>
+                        </div>
+
+                        <p>
+                            Debido a la naturaleza de los productos cosméticos
+                            y de cuidado personal, prestamos especial atención
+                            a las condiciones de higiene, seguridad y
+                            conservación de cada artículo.
+                        </p>
+
+                        <p>
+                            Si recibes un producto defectuoso, dañado o
+                            diferente al solicitado, puedes comunicarte con
+                            nosotros para evaluar el caso.
+                        </p>
+
+                        <ul>
+                            <li>
+                                <strong>Producto dañado:</strong>
+                                Si tu pedido llega con daños, conserva el
+                                empaque y toma fotografías o videos que
+                                permitan identificar el inconveniente.
+                            </li>
+                            <li>
+                                <strong>Producto incorrecto:</strong>
+                                Si recibes un artículo distinto al que
+                                solicitaste, comunícate con nosotros para
+                                gestionar la solución correspondiente.
+                            </li>
+                            <li>
+                                <strong>Plazo de comunicación:</strong>
+                                Solicitamos que los inconvenientes se
+                                reporten preferentemente dentro de las
+                                primeras 48 horas posteriores a la recepción,
+                                para facilitar su revisión.
+                            </li>
+                            <li>
+                                <strong>Productos abiertos o usados:</strong>
+                                Por razones de higiene y seguridad, no se
+                                aceptan cambios voluntarios de productos
+                                abiertos, usados o manipulados. Esto no limita
+                                los derechos del consumidor cuando exista
+                                un defecto o incumplimiento legalmente
+                                atribuible al proveedor.
+                            </li>
+                        </ul>
+
+                        <p>
+                            Cada caso será evaluado y, cuando corresponda,
+                            se ofrecerá la solución que proceda conforme a
+                            la legislación vigente.
+                        </p>
+                    </section>
+
+                    <!-- 04 -->
+                    <section class="pol-section" id="privacidad">
+                        <div class="pol-section-heading">
+                            <span class="pol-number">04</span>
+                            <h2>Privacidad y protección de datos</h2>
+                        </div>
+
+                        <p>
+                            En SkinBri Shop respetamos tu privacidad y
+                            tratamos tus datos personales de acuerdo con
+                            la normativa peruana de protección de datos
+                            personales.
+                        </p>
+
+                        <p>
+                            Dependiendo de la operación que realices,
+                            podemos solicitar información como:
+                        </p>
+
+                        <ul>
+                            <li>Nombre y apellidos.</li>
+                            <li>Correo electrónico y número de teléfono.</li>
+                            <li>Dirección y datos necesarios para la entrega.</li>
+                            <li>Información relacionada con tu pedido y atención al cliente.</li>
+                        </ul>
+
+                        <p><strong>¿Para qué utilizamos tus datos?</strong></p>
+
+                        <ul>
+                            <li>Gestionar y procesar tus compras.</li>
+                            <li>Coordinar la preparación y entrega de pedidos.</li>
+                            <li>Resolver consultas y solicitudes de atención al cliente.</li>
+                            <li>Informarte sobre el estado de tus compras.</li>
+                            <li>Cumplir obligaciones legales y administrativas aplicables.</li>
+                        </ul>
+
+                        <p>
+                            <strong>Compartición de información:</strong>
+                            No vendemos ni alquilamos tus datos personales.
+                            Cuando sea necesario para completar una compra,
+                            determinados datos podrán ser comunicados a
+                            proveedores de transporte, servicios de pago
+                            y otros encargados que intervengan en la
+                            prestación del servicio.
+                        </p>
+
+                        <p>
+                            <strong>Derechos del titular:</strong>
+                            Puedes ejercer los derechos de información,
+                            acceso, rectificación, cancelación y oposición
+                            sobre tus datos personales, de acuerdo con
+                            los requisitos establecidos por la legislación
+                            aplicable.
+                        </p>
+
+                        <p>
+                            Para consultas relacionadas con tus datos,
+                            puedes escribirnos a
+                            <a href="mailto:hola@skinbrishop.com">hola@skinbrishop.com</a>.
+                        </p>
+                    </section>
+
+                    <!-- 05 -->
+                    <section class="pol-section" id="pagos">
+                        <div class="pol-section-heading">
+                            <span class="pol-number">05</span>
+                            <h2>Pagos y seguridad</h2>
+                        </div>
+
+                        <p>
+                            Los pagos de los pedidos se realizan mediante
+                            los medios habilitados por SkinBri Shop durante
+                            el proceso de compra.
+                        </p>
+
+                        <ul>
+                            <li>
+                                <strong>Confirmación:</strong>
+                                Un pedido se considera pagado cuando el
+                                importe correspondiente ha sido verificado.
+                            </li>
+                            <li>
+                                <strong>Comprobantes:</strong>
+                                Conserva tu constancia de pago para cualquier
+                                consulta o aclaración posterior.
+                            </li>
+                            <li>
+                                <strong>Seguridad:</strong>
+                                No compartas contraseñas, códigos de
+                                verificación ni información confidencial
+                                con terceros.
+                            </li>
+                            <li>
+                                <strong>Incidencias:</strong>
+                                Si detectas un cobro incorrecto o una
+                                operación que no reconoces, comunícate
+                                con nosotros para revisar el caso.
+                            </li>
+                        </ul>
+
+                        <div class="pol-note">
+                            <p>
+                                Los medios de pago disponibles y las
+                                condiciones correspondientes se mostrarán
+                                durante el proceso de compra.
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- 06 -->
+                    <section class="pol-section" id="productos">
+                        <div class="pol-section-heading">
+                            <span class="pol-number">06</span>
+                            <h2>Productos y autenticidad</h2>
+                        </div>
+
+                        <p>
+                            En SkinBri Shop ofrecemos productos de cuidado
+                            facial y cosmética coreana. Nos comprometemos
+                            a proporcionar información clara sobre los
+                            artículos comercializados.
+                        </p>
+
+                        <ul>
+                            <li>
+                                <strong>Autenticidad:</strong>
+                                Los productos comercializados se ofrecen
+                                como originales y adquiridos a través de
+                                nuestros canales de abastecimiento.
+                            </li>
+                            <li>
+                                <strong>Información:</strong>
+                                Las descripciones, imágenes, presentaciones
+                                y características se proporcionan con fines
+                                informativos.
+                            </li>
+                            <li>
+                                <strong>Disponibilidad:</strong>
+                                La presentación o el empaque de determinados
+                                artículos puede variar según el fabricante
+                                o lote.
+                            </li>
+                        </ul>
+
+                        <p>
+                            Si tienes dudas sobre un producto, sus
+                            ingredientes, presentación o modo de uso,
+                            puedes consultarnos antes de realizar tu compra.
+                        </p>
+                    </section>
+
+                    <!-- 07 -->
+                    <section class="pol-section" id="responsabilidad">
+                        <div class="pol-section-heading">
+                            <span class="pol-number">07</span>
+                            <h2>Uso de los productos</h2>
+                        </div>
+
+                        <p>
+                            Los productos cosméticos están destinados al
+                            cuidado personal y deben utilizarse siguiendo
+                            las indicaciones del fabricante.
+                        </p>
+
+                        <ul>
+                            <li>
+                                <strong>Instrucciones:</strong>
+                                Lee las indicaciones, advertencias e
+                                ingredientes antes de utilizar cualquier
+                                producto.
+                            </li>
+                            <li>
+                                <strong>Prueba de sensibilidad:</strong>
+                                Se recomienda realizar una prueba en una
+                                pequeña zona de la piel antes de incorporar
+                                un producto nuevo a tu rutina.
+                            </li>
+                            <li>
+                                <strong>Suspensión:</strong>
+                                Si experimentas irritación o alguna reacción
+                                desfavorable, suspende su uso y consulta
+                                con un profesional de salud cuando sea
+                                necesario.
+                            </li>
+                            <li>
+                                <strong>Asesoramiento:</strong>
+                                La información compartida en nuestra tienda
+                                tiene carácter orientativo y no sustituye
+                                una evaluación dermatológica.
+                            </li>
+                        </ul>
+                    </section>
+
+                    <!-- 08 -->
+                    <section class="pol-section" id="contacto">
+                        <div class="pol-section-heading">
+                            <span class="pol-number">08</span>
+                            <h2>Atención al cliente</h2>
+                        </div>
+
+                        <p>
+                            Si necesitas información adicional sobre
+                            nuestras políticas, tienes alguna consulta
+                            sobre tu pedido o deseas comunicar una
+                            incidencia, estamos disponibles a través
+                            de nuestros canales de atención.
+                        </p>
+
+                        <ul>
+                            <li>
+                                <strong>WhatsApp:</strong>
+                                <a href="https://wa.me/51942571921"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    +51 942 571 921
+                                </a>
+                            </li>
+                            <li>
+                                <strong>Correo electrónico:</strong>
+                                <a href="mailto:hola@skinbrishop.com">
+                                    hola@skinbrishop.com
+                                </a>
+                            </li>
+                            <li>
+                                <strong>Horario:</strong>
+                                Lunes a sábado, de 9:00 a. m. a 8:00 p. m.
+                            </li>
+                        </ul>
+
+                        <p>
+                            Nos esforzaremos por atender tu solicitud
+                            y brindarte una respuesta clara.
+                        </p>
+                    </section>
+
+                    <!-- ACTUALIZACIÓN -->
+                    <div class="pol-updated">
+                        <span>
+                            <strong>Documento:</strong> Políticas y Términos
+                        </span>
+                        <span>
+                            Última actualización: Noviembre de 2026
+                        </span>
+                    </div>
+
+                </article>
+            </div>
+
+            <!-- CONTACTO FINAL -->
+            <div class="pol-help">
+                <div class="pol-help-copy">
+                    <span class="pol-help-label">Estamos para ayudarte</span>
+                    <h2>¿Tienes alguna pregunta?</h2>
+                    <p>
+                        Estamos aquí para ayudarte. Si necesitas aclarar
+                        alguna condición de compra, no dudes en comunicarte
+                        con nuestro equipo.
+                    </p>
+                </div>
+
+                <a href="https://wa.me/51942571921"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Contactar por WhatsApp
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M7 17 17 7"/>
+                        <path d="M7 7h10v10"/>
+                    </svg>
+                </a>
+            </div>
+
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="js/header.js"></script>
+    <script src="js/footer.js"></script>
+
+</body>
+</html>

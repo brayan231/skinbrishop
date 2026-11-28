@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog de Skincare y Belleza | SkinBri Shop</title>
+<meta name="description" content="Descubre consejos de skincare coreano, rutinas de cuidado facial, ingredientes, protección solar y recomendaciones para cuidar tu piel.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://skinbrishop.com/blog/">
+<meta name="theme-color" content="#fff7fa">
+<link rel="stylesheet" href="blog.css">
+
+<!-- CSS DE LA TIENDA PARA EL HEADER Y FOOTER -->
+<link rel="stylesheet" href="../tienda/tienda.css">
+
+<!-- FUENTES -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- OPEN GRAPH -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blog de Skincare y Belleza | SkinBri Shop">
+<meta property="og:description" content="Consejos, inspiración y conocimientos para cuidar tu piel con SkinBri Shop.">
+<meta property="og:image" content="https://images.pexels.com/photos/34939726/pexels-photo-34939726.jpeg?auto=compress&cs=tinysrgb&w=1200">
+
+<!-- SCRIPTS -->
+<script src="../js/header.js" defer></script>
+<script src="../js/footer.js" defer></script>
+<script src="../js/tienda.js" defer></script>
+<script src="blog.js" defer></script>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="blog" id="contenido">
+<section class="bl-hero">
+<div class="bl-hero-inner">
+<div class="bl-hero-copy">
+<span class="bl-eyebrow">SKINBRI SHOP · BEAUTY JOURNAL</span>
+<h1>Tu espacio para descubrir el <span>cuidado de tu piel.</span></h1>
+<p class="bl-lead">Consejos, inspiración y conocimientos sobre skincare coreano para que disfrutes cada paso de tu rutina.</p>
+<a href="#articulos" class="bl-hero-button">Explorar artículos <span aria-hidden="true">→</span></a>
+</div>
+<div class="bl-hero-visual">
+<img src="https://images.pexels.com/photos/34939726/pexels-photo-34939726.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Selección de productos de cuidado facial" fetchpriority="high">
+<div class="bl-hero-caption">
+<span>YOUR SKINCARE MOMENT</span>
+<strong>Cuida tu piel, disfruta el proceso.</strong>
+</div>
+</div>
+</div>
+</section>
+
+<section class="bl-intro">
+<div class="bl-section-heading">
+<span class="bl-eyebrow">APRENDE · DESCUBRE · CUIDA</span>
+<h2>Un poquito más cerca de tu mejor rutina</h2>
+<p>Encuentra información útil para conocer tu piel, elegir tus productos y disfrutar del cuidado diario.</p>
+</div>
+<div class="bl-benefits">
+<div class="bl-benefit">
+<span class="bl-benefit-icon" aria-hidden="true">♡</span>
+<h3>Cuida tu piel</h3>
+<p>Conoce hábitos y consejos para tu cuidado diario.</p>
+</div>
+<div class="bl-benefit">
+<span class="bl-benefit-icon" aria-hidden="true">✿</span>
+<h3>Aprende sobre skincare</h3>
+<p>Descubre ingredientes y productos de belleza.</p>
+</div>
+<div class="bl-benefit">
+<span class="bl-benefit-icon" aria-hidden="true">✧</span>
+<h3>Encuentra inspiración</h3>
+<p>Construye una rutina que se adapte a ti.</p>
+</div>
+</div>
+</section>
+
+<section class="bl-featured">
+<div class="bl-featured-image">
+<img src="https://images.pexels.com/photos/34939726/pexels-photo-34939726.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Productos para comenzar una rutina de skincare" loading="lazy">
+<span class="bl-featured-label">ARTÍCULO DESTACADO</span>
+</div>
+<div class="bl-featured-content">
+<span class="bl-eyebrow">RUTINAS DE SKINCARE</span>
+<h2>Tu primera rutina coreana de skincare: por dónde comenzar</h2>
+<p>No necesitas diez productos para comenzar a cuidar tu piel. Descubre los pasos esenciales para construir una rutina sencilla y equilibrada.</p>
+<div class="bl-featured-meta">
+<span>5 min de lectura</span>
+<span>Guía para principiantes</span>
+</div>
+<a href="rutina-coreana-basica.html" class="bl-read-link">Leer artículo <span aria-hidden="true">→</span></a>
+</div>
+</section>
+
+<section class="bl-articles" id="articulos">
+<div class="bl-section-heading">
+<span class="bl-eyebrow">NUESTRO BLOG</span>
+<h2>Ideas y consejos para ti</h2>
+<p>Explora nuestros artículos y encuentra información para acompañar tu rutina de belleza.</p>
+</div>
+
+<div class="bl-tools">
+<div class="bl-search-box">
+<label for="bl-search">Buscar artículos</label>
+<div class="bl-search-input">
+<span aria-hidden="true">⌕</span>
+<input type="search" id="bl-search" placeholder="¿Qué te gustaría descubrir?" autocomplete="off">
+</div>
+</div>
+<div class="bl-sort-box">
+<label for="bl-sort">Ordenar por</label>
+<select id="bl-sort">
+<option value="newest">Más recientes</option>
+<option value="oldest">Más antiguos</option>
+<option value="az">Título: A - Z</option>
+<option value="za">Título: Z - A</option>
+</select>
+</div>
+</div>
+
+<div class="bl-filters" aria-label="Filtrar artículos por categoría">
+<button type="button" class="bl-chip active" data-filter="Todos" aria-pressed="true">Todos</button>
+<button type="button" class="bl-chip" data-filter="Rutinas" aria-pressed="false">Rutinas</button>
+<button type="button" class="bl-chip" data-filter="Protección solar" aria-pressed="false">Protección solar</button>
+<button type="button" class="bl-chip" data-filter="Cuidados" aria-pressed="false">Cuidados</button>
+<button type="button" class="bl-chip" data-filter="Ingredientes" aria-pressed="false">Ingredientes</button>
+</div>
+
+<div class="bl-results">
+<p><span id="bl-count" aria-live="polite">5 artículos</span> para descubrir</p>
+</div>
+
+<div class="bl-grid" id="bl-grid">
+<article class="bl-card" data-cat="Rutinas" data-date="2026-11-22">
+<a href="rutina-coreana-basica.html" class="bl-card-link" aria-label="Leer Tu primera rutina coreana de skincare">
+<div class="bl-cover">
+<img src="https://images.pexels.com/photos/34939726/pexels-photo-34939726.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Productos para una rutina coreana de skincare" loading="lazy">
+<span class="bl-card-category">Rutinas</span>
+</div>
+<div class="bl-card-body">
+<p class="bl-card-kicker">GUÍA PARA PRINCIPIANTES</p>
+<h3>Tu primera rutina coreana de skincare</h3>
+<p>Descubre los pasos esenciales para comenzar a cuidar tu piel de forma sencilla.</p>
+<div class="bl-card-meta"><span>5 min de lectura</span><span>Leer artículo →</span></div>
+</div>
+</a>
+</article>
+
+<article class="bl-card" data-cat="Protección solar" data-date="2026-11-20">
+<a href="protector-solar-en-la-sierra.html" class="bl-card-link" aria-label="Leer Por qué usar protector solar en la sierra">
+<div class="bl-cover">
+<img src="https://images.pexels.com/photos/11935638/pexels-photo-11935638.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Productos de protección y cuidado facial" loading="lazy">
+<span class="bl-card-category">Protección solar</span>
+</div>
+<div class="bl-card-body">
+<p class="bl-card-kicker">PROTECCIÓN DIARIA</p>
+<h3>¿Por qué usar protector solar en la sierra?</h3>
+<p>Conoce la importancia de proteger tu piel de la radiación ultravioleta durante todo el año.</p>
+<div class="bl-card-meta"><span>4 min de lectura</span><span>Leer artículo →</span></div>
+</div>
+</a>
+</article>
+
+<article class="bl-card" data-cat="Cuidados" data-date="2026-11-18">
+<a href="patch-test-paso-a-paso.html" class="bl-card-link" aria-label="Leer Prueba de parche paso a paso">
+<div class="bl-cover">
+<img src="https://images.pexels.com/photos/11935645/pexels-photo-11935645.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Productos cosméticos para el cuidado de la piel" loading="lazy">
+<span class="bl-card-category">Cuidados</span>
+</div>
+<div class="bl-card-body">
+<p class="bl-card-kicker">CUIDADO RESPONSABLE</p>
+<h3>Prueba de parche: cómo hacerla paso a paso</h3>
+<p>Aprende a observar cómo responde tu piel antes de incorporar un producto nuevo.</p>
+<div class="bl-card-meta"><span>4 min de lectura</span><span>Leer artículo →</span></div>
+</div>
+</a>
+</article>
+
+<article class="bl-card" data-cat="Ingredientes" data-date="2026-11-16">
+<a href="ingredientes-coreanos-populares.html" class="bl-card-link" aria-label="Leer Ingredientes populares del skincare coreano">
+<div class="bl-cover">
+<img src="https://images.pexels.com/photos/29987695/pexels-photo-29987695.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Productos de belleza y cuidado facial" loading="lazy">
+<span class="bl-card-category">Ingredientes</span>
+</div>
+<div class="bl-card-body">
+<p class="bl-card-kicker">CONOCE LOS INGREDIENTES</p>
+<h3>Ingredientes populares del skincare coreano</h3>
+<p>Conoce ingredientes conocidos en la cosmética coreana y sus usos habituales.</p>
+<div class="bl-card-meta"><span>5 min de lectura</span><span>Leer artículo →</span></div>
+</div>
+</a>
+</article>
+
+<article class="bl-card" data-cat="Cuidados" data-date="2026-11-14">
+<a href="como-conservar-tus-productos.html" class="bl-card-link" aria-label="Leer Cómo conservar tus productos de skincare">
+<div class="bl-cover">
+<img src="https://images.pexels.com/photos/34939735/pexels-photo-34939735.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Productos de skincare organizados" loading="lazy">
+<span class="bl-card-category">Cuidados</span>
+</div>
+<div class="bl-card-body">
+<p class="bl-card-kicker">CONSEJOS PRÁCTICOS</p>
+<h3>Cómo conservar tus productos de skincare</h3>
+<p>Aprende a almacenar correctamente tus cosméticos y mantenerlos en buenas condiciones.</p>
+<div class="bl-card-meta"><span>4 min de lectura</span><span>Leer artículo →</span></div>
+</div>
+</a>
+</article>
+</div>
+
+<div class="bl-empty" id="bl-empty" hidden>
+<span aria-hidden="true">♡</span>
+<h3>No encontramos artículos</h3>
+<p>Prueba con otra palabra o selecciona una categoría diferente.</p>
+<button type="button" id="bl-reset" class="bl-reset">Mostrar todos los artículos</button>
+</div>
+</section>
+
+<section class="bl-quote">
+<div class="bl-quote-inner">
+<span aria-hidden="true">✧</span>
+<p>El cuidado de tu piel no tiene que ser complicado. Lo importante es conocerla, escucharla y cuidarla cada día.</p>
+<strong>SKINBRI SHOP</strong>
+</div>
+</section>
+
+<section class="bl-cta">
+<div class="bl-cta-content">
+<span class="bl-eyebrow">TU MOMENTO DE CUIDADO</span>
+<h2>¿Lista para descubrir tu próximo favorito?</h2>
+<p>Explora nuestra tienda y encuentra productos que acompañen tu rutina de skincare.</p>
+<a href="../tienda/index.html" class="bl-cta-button">Explorar la tienda <span aria-hidden="true">→</span></a>
+</div>
+</section>
+</main>
+
+<!-- NOTA: El footer se inyecta automáticamente al final del body por footer.js -->
+</body>
+</html>
