@@ -1,0 +1,9 @@
+/* VSB — tokens de marca compartidos (sistema, tienda y página principal) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+:root {
+  --brand: #8a3b62;  --brand-dark: #6f2f4f;  --brand-soft: #f7ecf1;
+  --ink: #0f172a;    --text: #475569;        --muted: #64748b;
+  --line: #e2e8f0;   --bg: #f8fafc;          --surface: #ffffff;
+  --ok: #15803d;     --warn: #b45309;        --bad: #b91c1c;
+  --radius: 12px;    --font: 'Inter', system-ui, 'Segoe UI', sans-serif;
+}

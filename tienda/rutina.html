@@ -1,0 +1,534 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <base href="/tienda/">
+
+  <title>Rutina de Skincare | SkinBri Shop</title>
+  <meta name="description" content="Descubre cómo organizar tu rutina de skincare, conoce los pasos del cuidado facial y encuentra productos para cada momento del día.">
+
+  <meta name="theme-color" content="#f8e8ee">
+
+  <link rel="stylesheet" href="tienda.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- HEADER COMPARTIDO -->
+  <div id="site-header"></div>
+
+  <main class="routine-page">
+
+    <!-- PRESENTACIÓN PRINCIPAL -->
+    <section class="routine-hero">
+      <div class="routine-hero-content">
+        <span class="routine-eyebrow">Tu momento de cuidado</span>
+
+        <h1>Tu piel merece<br>una rutina especial</h1>
+
+        <p>
+          Cuidar tu piel no tiene que ser complicado.
+          Descubre los pasos esenciales para crear una rutina
+          que acompañe tus necesidades, de día y de noche.
+        </p>
+
+        <a href="#rutinas" class="routine-hero-button">
+          Descubrir mi rutina
+        </a>
+      </div>
+
+      <div class="routine-hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1200&q=85"
+          alt="Productos de cuidado facial y skincare"
+          fetchpriority="high"
+        >
+      </div>
+    </section>
+
+    <!-- INTRODUCCIÓN -->
+    <section class="routine-intro">
+      <span class="routine-eyebrow">Skincare sin complicaciones</span>
+
+      <h2>El secreto está en la constancia</h2>
+
+      <p>
+        Una buena rutina no consiste en utilizar muchos productos,
+        sino en elegir los adecuados y aplicarlos en el orden correcto.
+        Empieza con lo esencial y dale a tu piel el cuidado que necesita.
+      </p>
+    </section>
+
+    <!-- NAVEGACIÓN DE RUTINAS -->
+    <section class="routine-main" id="rutinas">
+
+      <div class="routine-section-heading">
+        <span class="routine-eyebrow">Dos momentos para tu piel</span>
+        <h2>Tu rutina diaria</h2>
+        <p>
+          Organiza tus cuidados según el momento del día.
+        </p>
+      </div>
+
+      <div class="routine-tabs" role="tablist" aria-label="Rutinas de skincare">
+
+        <button
+          class="routine-tab is-active"
+          id="routine-tab-morning"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="routine-panel-morning"
+          data-routine-tab="morning"
+        >
+          <span aria-hidden="true">☀</span>
+          Rutina de mañana
+        </button>
+
+        <button
+          class="routine-tab"
+          id="routine-tab-night"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="routine-panel-night"
+          data-routine-tab="night"
+        >
+          <span aria-hidden="true">☾</span>
+          Rutina de noche
+        </button>
+
+      </div>
+
+      <!-- RUTINA DE MAÑANA -->
+      <div
+        class="routine-panel is-active"
+        id="routine-panel-morning"
+        role="tabpanel"
+        aria-labelledby="routine-tab-morning"
+        data-routine-panel="morning"
+      >
+
+        <div class="routine-panel-heading">
+          <div>
+            <span class="routine-eyebrow">Comienza tu día</span>
+            <h3>Rutina de mañana</h3>
+            <p>
+              Limpia, hidrata y protege tu piel antes de comenzar el día.
+            </p>
+          </div>
+
+          <span class="routine-time">☀ Durante el día</span>
+        </div>
+
+        <div class="routine-steps">
+
+          <article class="routine-step">
+            <span class="routine-step-number">01</span>
+
+            <div class="routine-step-image">
+              <img
+                src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80"
+                alt="Limpiador facial"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="routine-step-content">
+              <span class="routine-step-category">Limpieza</span>
+              <h4>Limpieza facial</h4>
+              <p>
+                Elimina el exceso de grasa, sudor y residuos acumulados
+                durante la noche. Utiliza un limpiador adecuado para tu piel.
+              </p>
+              <span class="routine-step-tip">
+                Consejo: utiliza agua tibia y evita frotar demasiado.
+              </span>
+            </div>
+          </article>
+
+          <article class="routine-step">
+            <span class="routine-step-number">02</span>
+
+            <div class="routine-step-image">
+              <img
+                src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=700&q=80"
+                alt="Tónico facial"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="routine-step-content">
+              <span class="routine-step-category">Preparación</span>
+              <h4>Tónico facial</h4>
+              <p>
+                Puede complementar la limpieza y aportar hidratación
+                según su formulación. Es un paso opcional.
+              </p>
+              <span class="routine-step-tip">
+                Consejo: elige fórmulas suaves que no irriten tu piel.
+              </span>
+            </div>
+          </article>
+
+          <article class="routine-step">
+            <span class="routine-step-number">03</span>
+
+            <div class="routine-step-image">
+              <img
+                src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80"
+                alt="Sérum facial"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="routine-step-content">
+              <span class="routine-step-category">Tratamiento</span>
+              <h4>Sérum facial</h4>
+              <p>
+                Incorpora un sérum según las necesidades de tu piel:
+                hidratación, luminosidad o apariencia de manchas.
+              </p>
+              <span class="routine-step-tip">
+                Consejo: no necesitas combinar muchos activos a la vez.
+              </span>
+            </div>
+          </article>
+
+          <article class="routine-step">
+            <span class="routine-step-number">04</span>
+
+            <div class="routine-step-image">
+              <img
+                src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=700&q=80"
+                alt="Crema hidratante"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="routine-step-content">
+              <span class="routine-step-category">Hidratación</span>
+              <h4>Crema hidratante</h4>
+              <p>
+                Ayuda a mantener la hidratación y fortalecer la barrera
+                cutánea. Elige una textura que se adapte a tu piel.
+              </p>
+              <span class="routine-step-tip">
+                Consejo: aplica una cantidad suficiente sin excederte.
+              </span>
+            </div>
+          </article>
+
+          <article class="routine-step routine-step-highlight">
+            <span class="routine-step-number">05</span>
+
+            <div class="routine-step-image">
+              <img
+                src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80"
+                alt="Protector solar facial"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="routine-step-content">
+              <span class="routine-step-category">Protección esencial</span>
+              <h4>Protector solar</h4>
+              <p>
+                Protege la piel frente a la radiación UV. Utiliza un
+                protector de amplio espectro SPF 30 o superior y reaplica
+                según las indicaciones, especialmente al estar al aire libre.
+              </p>
+              <span class="routine-step-tip">
+                Consejo: no olvides el cuello y las zonas expuestas.
+              </span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- RUTINA DE NOCHE -->
+      <div
+        class="routine-panel"
+        id="routine-panel-night"
+        role="tabpanel"
+        aria-labelledby="routine-tab-night"
+        data-routine-panel="night"
+        hidden
+      >
+
+        <div class="routine-panel-heading">
+          <div>
+            <span class="routine-eyebrow">Dedica tiempo a tu piel</span>
+            <h3>Rutina de noche</h3>
+            <p>
+              Retira las impurezas del día y acompaña la recuperación
+              natural de tu piel.
+            </p>
+          </div>
+
+          <span class="routine-time">☾ Antes de dormir</span>
+        </div>
+
+        <div class="routine-steps">
+
+          <article class="routine-step">
+            <span class="routine-step-number">01</span>
+
+            <div class="routine-step-image">
+              <img
+                src="https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?auto=format&fit=crop&w=700&q=80"
+                alt="Desmaquillante facial"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="routine-step-content">
+              <span class="routine-step-category">Retirar impurezas</span>
+              <h4>Desmaquillante</h4>
+              <p>
+                Si utilizaste maquillaje o protector solar resistente
+                al agua, comienza con un producto que ayude a retirarlos.
+              </p>
+              <span class="routine-step-tip">
+                Consejo: evita frotar la zona de los ojos.
+              </span>
+            </div>
+          </article>
+
+          <article class="routine-step">
+            <span class="routine-step-number">02</span>
+
+            <div class="routine-step-image">
+              <img
+                src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80"
+                alt="Limpiador facial nocturno"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="routine-step-content">
+              <span class="routine-step-category">Limpieza</span>
+              <h4>Limpiador facial</h4>
+              <p>
+                Completa la limpieza para retirar los residuos que
+                puedan quedar en la superficie de la piel.
+              </p>
+              <span class="routine-step-tip">
+                Consejo: utiliza un limpiador suave.
+              </span>
+            </div>
+          </article>
+
+          <article class="routine-step">
+            <span class="routine-step-number">03</span>
+
+            <div class="routine-step-image">
+              <img
+                src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80"
+                alt="Tratamiento facial nocturno"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="routine-step-content">
+              <span class="routine-step-category">Tratamiento</span>
+              <h4>Tratamiento o sérum</h4>
+              <p>
+                Puedes incorporar productos específicos según tus
+                necesidades. Introduce los activos gradualmente
+                y evita combinar ingredientes incompatibles.
+              </p>
+              <span class="routine-step-tip">
+                Consejo: sigue las instrucciones de cada producto.
+              </span>
+            </div>
+          </article>
+
+          <article class="routine-step">
+            <span class="routine-step-number">04</span>
+
+            <div class="routine-step-image">
+              <img
+                src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=700&q=80"
+                alt="Crema hidratante nocturna"
+                loading="lazy"
+              >
+            </div>
+
+            <div class="routine-step-content">
+              <span class="routine-step-category">Hidratación</span>
+              <h4>Crema hidratante</h4>
+              <p>
+                Finaliza con una crema que ayude a conservar la
+                hidratación y mantener la barrera cutánea.
+              </p>
+              <span class="routine-step-tip">
+                Consejo: adapta la textura a las necesidades de tu piel.
+              </span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- TIPOS DE PIEL -->
+    <section class="routine-skin-types">
+
+      <div class="routine-section-heading">
+        <span class="routine-eyebrow">Conoce tu piel</span>
+        <h2>Cada piel tiene su propia historia</h2>
+        <p>
+          Identificar tu tipo de piel te ayuda a elegir productos
+          y texturas más adecuados.
+        </p>
+      </div>
+
+      <div class="routine-skin-grid">
+
+        <article class="routine-skin-card">
+          <div class="routine-skin-image">
+            <img
+              src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=700&q=80"
+              alt="Cuidado de piel seca"
+              loading="lazy"
+            >
+          </div>
+          <h3>Piel seca</h3>
+          <p>
+            Puede sentirse tirante y presentar descamación.
+            Suele beneficiarse de productos hidratantes y emolientes.
+          </p>
+        </article>
+
+        <article class="routine-skin-card">
+          <div class="routine-skin-image">
+            <img
+              src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80"
+              alt="Cuidado de piel grasa"
+              loading="lazy"
+            >
+          </div>
+          <h3>Piel grasa</h3>
+          <p>
+            Produce mayor cantidad de sebo y puede presentar
+            brillo. Busca fórmulas ligeras y no comedogénicas.
+          </p>
+        </article>
+
+        <article class="routine-skin-card">
+          <div class="routine-skin-image">
+            <img
+              src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=80"
+              alt="Cuidado de piel mixta"
+              loading="lazy"
+            >
+          </div>
+          <h3>Piel mixta</h3>
+          <p>
+            Puede presentar zonas grasas y otras secas.
+            Conviene equilibrar la hidratación según cada zona.
+          </p>
+        </article>
+
+        <article class="routine-skin-card">
+          <div class="routine-skin-image">
+            <img
+              src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=700&q=80"
+              alt="Cuidado de piel sensible"
+              loading="lazy"
+            >
+          </div>
+          <h3>Piel sensible</h3>
+          <p>
+            Puede reaccionar con facilidad ante ciertos productos.
+            Prioriza fórmulas suaves y prueba antes de utilizarlas.
+          </p>
+        </article>
+
+      </div>
+
+      <p class="routine-skin-disclaimer">
+        El tipo de piel puede variar con el clima, la edad y otros factores.
+        Si tienes irritación persistente o una afección cutánea, consulta
+        con un profesional de dermatología.
+      </p>
+
+    </section>
+
+    <!-- CONSEJOS -->
+    <section class="routine-tips">
+
+      <div class="routine-tips-content">
+        <span class="routine-eyebrow">Pequeños hábitos, grandes cuidados</span>
+        <h2>Consejos para cuidar tu piel</h2>
+
+        <ul class="routine-tips-list">
+          <li>
+            <span>01</span>
+            Mantén una rutina sencilla y constante.
+          </li>
+          <li>
+            <span>02</span>
+            Introduce los productos nuevos uno por uno.
+          </li>
+          <li>
+            <span>03</span>
+            Evita utilizar demasiados activos al mismo tiempo.
+          </li>
+          <li>
+            <span>04</span>
+            No olvides proteger tu piel del sol todos los días.
+          </li>
+          <li>
+            <span>05</span>
+            Respeta las necesidades de tu piel y evita las exfoliaciones excesivas.
+          </li>
+        </ul>
+      </div>
+
+      <div class="routine-tips-image">
+        <img
+          src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=1000&q=85"
+          alt="Productos y accesorios para el cuidado facial"
+          loading="lazy"
+        >
+      </div>
+
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="routine-cta">
+      <span class="routine-eyebrow">Encuentra tus favoritos</span>
+      <h2>Tu próxima rutina comienza aquí</h2>
+      <p>
+        Descubre productos de cuidado facial y encuentra los aliados
+        ideales para acompañar tu rutina diaria.
+      </p>
+
+      <a href="catalogo.html" class="routine-cta-button">
+        Explorar productos
+      </a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER COMPARTIDO -->
+  <div id="site-footer"></div>
+
+  <!-- SCRIPTS COMPARTIDOS -->
+  <script src="js/header.js"></script>
+  <script src="js/footer.js"></script>
+  <script src="js/tienda.js"></script>
+
+</body>
+</html>

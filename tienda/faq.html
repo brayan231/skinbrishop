@@ -1,0 +1,1752 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Preguntas frecuentes | SkinBri Shop</title>
+    <meta name="description" content="Resuelve tus dudas sobre compras, pagos, envíos, productos de skincare, cambios y devoluciones en SkinBri Shop.">
+    <meta name="theme-color" content="#faf8f5">
+    <meta name="robots" content="index, follow">
+
+    <link rel="icon" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="tienda.css">
+
+    <style>
+        /* =====================================================
+           PREGUNTAS FRECUENTES — CENTRO DE AYUDA
+        ===================================================== */
+
+        .page-faq {
+            --faq-pink: #d98da5;
+            --faq-pink-dark: #b96f89;
+            --faq-pink-soft: #f8edf1;
+            --faq-ink: #30272b;
+            --faq-muted: #81757a;
+            --faq-line: #eee5e8;
+            --faq-paper: #fffdfc;
+
+            background: #faf8f5;
+            color: var(--faq-ink);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .page-faq *,
+        .page-faq *::before,
+        .page-faq *::after {
+            box-sizing: border-box;
+        }
+
+        .faq-container {
+            width: min(1120px, calc(100% - 40px));
+            margin-inline: auto;
+        }
+
+        /* HERO */
+
+        .faq-hero {
+            padding: 76px 20px 68px;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(255,255,255,.7), transparent 28%),
+                linear-gradient(135deg, #f9edf1 0%, #f7e9ee 55%, #f8f2ef 100%);
+            text-align: center;
+        }
+
+        .faq-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+            color: var(--faq-pink-dark);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .faq-eyebrow::before,
+        .faq-eyebrow::after {
+            content: "";
+            width: 22px;
+            height: 1px;
+            background: var(--faq-pink);
+        }
+
+        .faq-hero h1 {
+            margin: 0;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(42px, 6vw, 66px);
+            line-height: 1.05;
+            font-weight: 600;
+            color: var(--faq-ink);
+        }
+
+        .faq-hero > p {
+            max-width: 580px;
+            margin: 17px auto 0;
+            color: var(--faq-muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* BUSCADOR */
+
+        .faq-search-wrap {
+            width: min(650px, 100%);
+            margin: 30px auto 0;
+            position: relative;
+        }
+
+        .faq-search-wrap input {
+            display: block;
+            width: 100%;
+            height: 58px;
+            padding: 0 56px 0 52px;
+            border: 1px solid rgba(185,111,137,.18);
+            border-radius: 12px;
+            outline: none;
+            background: #fff;
+            color: var(--faq-ink);
+            font: inherit;
+            font-size: 14px;
+            box-shadow: 0 8px 28px rgba(112,70,85,.07);
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .faq-search-wrap input:focus {
+            border-color: var(--faq-pink);
+            box-shadow: 0 0 0 4px rgba(217,141,165,.13);
+        }
+
+        .faq-search-wrap input::placeholder {
+            color: #aa9da2;
+        }
+
+        .faq-search-icon {
+            position: absolute;
+            left: 19px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--faq-pink-dark);
+            font-size: 19px;
+            pointer-events: none;
+        }
+
+        .faq-search-clear {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 34px;
+            height: 34px;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--faq-muted);
+            cursor: pointer;
+            font-size: 19px;
+            display: none;
+        }
+
+        .faq-search-clear:hover {
+            background: var(--faq-pink-soft);
+            color: var(--faq-pink-dark);
+        }
+
+        .faq-search-hint {
+            margin-top: 12px;
+            color: #988a90;
+            font-size: 11px;
+        }
+
+        /* CONTENIDO */
+
+        .faq-main {
+            padding: 55px 0 80px;
+        }
+
+        .faq-section-heading {
+            margin-bottom: 22px;
+        }
+
+        .faq-section-heading h2 {
+            margin: 0;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 34px;
+            font-weight: 600;
+            line-height: 1.15;
+        }
+
+        .faq-section-heading p {
+            margin: 8px 0 0;
+            color: var(--faq-muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* CATEGORÍAS */
+
+        .faq-categories {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 13px;
+            margin-bottom: 55px;
+        }
+
+        .faq-category {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-height: 88px;
+            padding: 16px;
+            border: 1px solid var(--faq-line);
+            border-radius: 13px;
+            background: var(--faq-paper);
+            color: var(--faq-ink);
+            text-align: left;
+            cursor: pointer;
+            transition: border-color .2s, transform .2s, box-shadow .2s, background .2s;
+        }
+
+        .faq-category:hover {
+            transform: translateY(-2px);
+            border-color: #e6b8c7;
+            box-shadow: 0 8px 22px rgba(112,70,85,.06);
+        }
+
+        .faq-category.active {
+            border-color: var(--faq-pink);
+            background: #fff8fa;
+            box-shadow: 0 0 0 2px rgba(217,141,165,.10);
+        }
+
+        .faq-category-icon {
+            display: grid;
+            place-items: center;
+            flex: 0 0 44px;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--faq-pink-soft);
+            color: var(--faq-pink-dark);
+            font-size: 20px;
+        }
+
+        .faq-category-text {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .faq-category-text strong {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .faq-category-text small {
+            display: block;
+            margin-top: 5px;
+            color: var(--faq-muted);
+            font-size: 11px;
+        }
+
+        .faq-category-arrow {
+            color: #c6aab4;
+            font-size: 17px;
+        }
+
+        /* PREGUNTAS */
+
+        .faq-questions-section {
+            max-width: 850px;
+            margin-inline: auto;
+            scroll-margin-top: 25px;
+        }
+
+        .faq-questions-top {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .faq-questions-top h2 {
+            margin: 0;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 600;
+        }
+
+        .faq-results {
+            color: var(--faq-muted);
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .faq-group {
+            margin-bottom: 34px;
+        }
+
+        .faq-group-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 13px;
+            color: var(--faq-pink-dark);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .faq-group-title::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: var(--faq-line);
+        }
+
+        .faq-item {
+            margin-bottom: 9px;
+            border: 1px solid var(--faq-line);
+            border-radius: 11px;
+            background: var(--faq-paper);
+            overflow: hidden;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .faq-item[open] {
+            border-color: #e7c2ce;
+            box-shadow: 0 5px 18px rgba(112,70,85,.045);
+        }
+
+        .faq-item summary {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 19px 21px;
+            list-style: none;
+            cursor: pointer;
+            color: var(--faq-ink);
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.55;
+        }
+
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-item summary::after {
+            content: "+";
+            display: grid;
+            place-items: center;
+            flex: 0 0 27px;
+            width: 27px;
+            height: 27px;
+            border-radius: 50%;
+            background: var(--faq-pink-soft);
+            color: var(--faq-pink-dark);
+            font-size: 19px;
+            font-weight: 400;
+            transition: background .2s;
+        }
+
+        .faq-item[open] summary::after {
+            content: "−";
+            background: var(--faq-pink);
+            color: white;
+        }
+
+        .faq-item summary:hover {
+            color: var(--faq-pink-dark);
+        }
+
+        .faq-answer {
+            padding: 0 21px 21px;
+            color: var(--faq-muted);
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .faq-answer p {
+            margin: 0 0 12px;
+        }
+
+        .faq-answer p:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-answer ul,
+        .faq-answer ol {
+            margin: 10px 0 14px;
+            padding-left: 21px;
+        }
+
+        .faq-answer li {
+            margin: 7px 0;
+            padding-left: 3px;
+        }
+
+        .faq-answer strong {
+            color: var(--faq-ink);
+            font-weight: 600;
+        }
+
+        .faq-answer a {
+            color: var(--faq-pink-dark);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .faq-answer a:hover {
+            color: var(--faq-ink);
+        }
+
+        .faq-note {
+            margin-top: 13px;
+            padding: 13px 15px;
+            border-left: 3px solid var(--faq-pink);
+            border-radius: 0 8px 8px 0;
+            background: #fbf2f5;
+            color: #78676e;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .faq-empty {
+            display: none;
+            padding: 35px 20px;
+            border: 1px dashed #e6cbd4;
+            border-radius: 12px;
+            background: #fffafb;
+            text-align: center;
+        }
+
+        .faq-empty strong {
+            display: block;
+            margin-bottom: 8px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+        }
+
+        .faq-empty p {
+            margin: 0;
+            color: var(--faq-muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* AYUDA FINAL */
+
+        .faq-help {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 25px;
+            margin-top: 65px;
+            padding: 32px 35px;
+            border: 1px solid #f0dce3;
+            border-radius: 16px;
+            background: linear-gradient(110deg, #f9edf1, #fff8f9);
+        }
+
+        .faq-help-label {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--faq-pink-dark);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .faq-help h2 {
+            margin: 0;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 600;
+        }
+
+        .faq-help p {
+            margin: 8px 0 0;
+            color: var(--faq-muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .faq-help-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .faq-help-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 43px;
+            padding: 0 19px;
+            border: 1px solid var(--faq-pink-dark);
+            border-radius: 8px;
+            background: var(--faq-pink-dark);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background .2s, transform .2s;
+        }
+
+        .faq-help-btn:hover {
+            transform: translateY(-2px);
+            background: #a95e79;
+            color: white;
+        }
+
+        .faq-help-btn.secondary {
+            background: transparent;
+            color: var(--faq-pink-dark);
+        }
+
+        .faq-help-btn.secondary:hover {
+            background: white;
+        }
+
+        /* ENLACES ÚTILES */
+
+        .faq-useful {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px 27px;
+            margin-top: 35px;
+        }
+
+        .faq-useful a {
+            color: var(--faq-muted);
+            font-size: 11px;
+            text-decoration: none;
+            transition: color .2s;
+        }
+
+        .faq-useful a:hover {
+            color: var(--faq-pink-dark);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 760px) {
+            .faq-hero {
+                padding: 58px 18px 52px;
+            }
+
+            .faq-main {
+                padding: 42px 0 60px;
+            }
+
+            .faq-categories {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+                margin-bottom: 43px;
+            }
+
+            .faq-category {
+                min-height: 82px;
+                padding: 12px;
+                gap: 10px;
+            }
+
+            .faq-category-icon {
+                flex-basis: 38px;
+                width: 38px;
+                height: 38px;
+                font-size: 17px;
+            }
+
+            .faq-category-text strong {
+                font-size: 11px;
+            }
+
+            .faq-category-text small {
+                font-size: 10px;
+            }
+
+            .faq-help {
+                grid-template-columns: 1fr;
+                padding: 25px 22px;
+            }
+
+            .faq-help-actions {
+                width: 100%;
+            }
+
+            .faq-help-btn {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .faq-container {
+                width: min(100% - 30px, 1120px);
+            }
+
+            .faq-hero h1 {
+                font-size: 43px;
+            }
+
+            .faq-hero > p {
+                font-size: 12px;
+            }
+
+            .faq-search-wrap input {
+                height: 53px;
+                font-size: 12px;
+            }
+
+            .faq-section-heading h2,
+            .faq-questions-top h2 {
+                font-size: 30px;
+            }
+
+            .faq-category {
+                align-items: flex-start;
+                min-height: 80px;
+            }
+
+            .faq-category-arrow {
+                display: none;
+            }
+
+            .faq-item summary {
+                padding: 16px;
+                font-size: 12px;
+            }
+
+            .faq-answer {
+                padding: 0 16px 18px;
+                font-size: 11px;
+            }
+
+            .faq-questions-top {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .faq-help h2 {
+                font-size: 28px;
+            }
+
+            .faq-help-actions {
+                flex-direction: column;
+            }
+
+            .faq-help-btn {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .page-faq *,
+            .page-faq *::before,
+            .page-faq *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="page-faq">
+
+    <div id="site-header"></div>
+
+    <main>
+
+        <!-- =================================================
+             HERO
+        ================================================== -->
+
+        <section class="faq-hero">
+            <div class="faq-eyebrow">Centro de ayuda</div>
+
+            <h1>¿En qué podemos<br>ayudarte?</h1>
+
+            <p>
+                Queremos que disfrutes cada parte de tu experiencia de compra.
+                Aquí encontrarás información sobre nuestros pedidos, pagos,
+                envíos y productos para que compres con mayor tranquilidad.
+            </p>
+
+            <div class="faq-search-wrap">
+                <span class="faq-search-icon" aria-hidden="true">⌕</span>
+
+                <input
+                    type="search"
+                    id="faq-search"
+                    placeholder="Escribe tu pregunta o busca un tema..."
+                    autocomplete="off"
+                    aria-label="Buscar preguntas frecuentes"
+                >
+
+                <button
+                    type="button"
+                    class="faq-search-clear"
+                    id="faq-clear"
+                    aria-label="Limpiar búsqueda"
+                >×</button>
+            </div>
+
+            <div class="faq-search-hint">
+                Prueba con: pedidos, pagos, envíos, productos o devoluciones.
+            </div>
+        </section>
+
+        <!-- =================================================
+             CONTENIDO PRINCIPAL
+        ================================================== -->
+
+        <section class="faq-main">
+            <div class="faq-container">
+
+                <!-- CATEGORÍAS -->
+
+                <div class="faq-section-heading">
+                    <h2>Explora por categorías</h2>
+                    <p>
+                        Encuentra rápidamente la información que necesitas
+                        seleccionando el tema de tu consulta.
+                    </p>
+                </div>
+
+                <div class="faq-categories" aria-label="Categorías de preguntas">
+
+                    <button class="faq-category active" type="button" data-category="all">
+                        <span class="faq-category-icon">✦</span>
+                        <span class="faq-category-text">
+                            <strong>Todas las preguntas</strong>
+                            <small>Explora toda la ayuda</small>
+                        </span>
+                        <span class="faq-category-arrow">›</span>
+                    </button>
+
+                    <button class="faq-category" type="button" data-category="compras">
+                        <span class="faq-category-icon">♡</span>
+                        <span class="faq-category-text">
+                            <strong>Mis compras</strong>
+                            <small>Pedidos y confirmaciones</small>
+                        </span>
+                        <span class="faq-category-arrow">›</span>
+                    </button>
+
+                    <button class="faq-category" type="button" data-category="pagos">
+                        <span class="faq-category-icon">◇</span>
+                        <span class="faq-category-text">
+                            <strong>Formas de pago</strong>
+                            <small>Medios y comprobantes</small>
+                        </span>
+                        <span class="faq-category-arrow">›</span>
+                    </button>
+
+                    <button class="faq-category" type="button" data-category="envios">
+                        <span class="faq-category-icon">♧</span>
+                        <span class="faq-category-text">
+                            <strong>Envíos y entregas</strong>
+                            <small>Costos, tiempos y cobertura</small>
+                        </span>
+                        <span class="faq-category-arrow">›</span>
+                    </button>
+
+                    <button class="faq-category" type="button" data-category="productos">
+                        <span class="faq-category-icon">❀</span>
+                        <span class="faq-category-text">
+                            <strong>Mis productos</strong>
+                            <small>Originalidad y cuidado</small>
+                        </span>
+                        <span class="faq-category-arrow">›</span>
+                    </button>
+
+                    <button class="faq-category" type="button" data-category="cambios">
+                        <span class="faq-category-icon">↻</span>
+                        <span class="faq-category-text">
+                            <strong>Cambios y devoluciones</strong>
+                            <small>Solicitudes y condiciones</small>
+                        </span>
+                        <span class="faq-category-arrow">›</span>
+                    </button>
+
+                </div>
+
+                <!-- =================================================
+                     PREGUNTAS Y RESPUESTAS
+                ================================================== -->
+
+                <section class="faq-questions-section" aria-label="Preguntas frecuentes">
+
+                    <div class="faq-questions-top">
+                        <h2>Preguntas frecuentes</h2>
+                        <span class="faq-results" id="faq-results" aria-live="polite">
+                            24 preguntas
+                        </span>
+                    </div>
+
+                    <!-- COMPRAS -->
+
+                    <div class="faq-group" data-group="compras">
+                        <h3 class="faq-group-title">Compras y pedidos</h3>
+
+                        <details class="faq-item">
+                            <summary>¿Cómo puedo realizar una compra en SkinBri Shop?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Comprar en nuestra tienda es sencillo. Puedes explorar el catálogo,
+                                    comparar los productos y elegir los que mejor se adapten a tus necesidades.
+                                    Cuando encuentres lo que buscas, sigue estos pasos:
+                                </p>
+
+                                <ol>
+                                    <li>Ingresa al catálogo y selecciona el producto que deseas comprar.</li>
+                                    <li>Revisa su descripción, presentación, características y precio.</li>
+                                    <li>Añade el producto al carrito. Puedes continuar explorando y agregar otros artículos.</li>
+                                    <li>Cuando termines, ingresa a tu carrito y verifica que los productos y cantidades sean correctos.</li>
+                                    <li>Continúa al proceso de compra e ingresa tus datos de contacto y la dirección de entrega.</li>
+                                    <li>Revisa la información de tu pedido, el costo de envío y las opciones de pago disponibles.</li>
+                                    <li>Completa el proceso siguiendo las indicaciones que aparecen en pantalla.</li>
+                                </ol>
+
+                                <p>
+                                    Antes de finalizar, te recomendamos comprobar cuidadosamente tus datos.
+                                    Así podremos gestionar tu pedido con la información correcta y evitar
+                                    inconvenientes durante la entrega.
+                                </p>
+
+                                <div class="faq-note">
+                                    ¿Necesitas ayuda para completar tu compra?
+                                    Puedes comunicarte con nosotros por WhatsApp y te orientaremos.
+                                </div>
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>¿Necesito crear una cuenta para comprar?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    La disponibilidad de compra con cuenta o como invitado depende
+                                    de las opciones habilitadas en el proceso de compra de la tienda.
+                                    Sigue las indicaciones que aparecen al momento de ingresar tus datos.
+                                </p>
+
+                                <p>
+                                    Te recomendamos utilizar un correo electrónico y un número de teléfono
+                                    que revises con frecuencia. Estos datos son importantes para comunicarnos
+                                    contigo si necesitamos confirmar información de tu pedido o coordinar
+                                    algún detalle de la entrega.
+                                </p>
+
+                                <p>
+                                    Asegúrate también de escribir correctamente tu dirección, distrito,
+                                    ciudad y cualquier referencia que facilite la ubicación.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>¿Cómo sé si mi pedido fue recibido y confirmado?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Después de completar tu compra, revisa la información que se muestra
+                                    en pantalla y los mensajes de confirmación disponibles durante el proceso.
+                                    La confirmación te permite comprobar que los datos de tu pedido fueron recibidos.
+                                </p>
+
+                                <p>
+                                    Si el pedido requiere verificar el pago o coordinar algún detalle,
+                                    es posible que necesitemos comunicarnos contigo antes de continuar
+                                    con su preparación.
+                                </p>
+
+                                <p>
+                                    Si no encuentras una confirmación o tienes dudas sobre si tu compra
+                                    se registró correctamente, no realices otro pedido inmediatamente.
+                                    Primero contáctanos y comparte los datos que tengas de la operación.
+                                    Así podremos revisar el caso y evitar posibles duplicaciones.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>¿Puedo modificar los datos de mi pedido después de comprar?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Si necesitas corregir tu nombre, teléfono, dirección, distrito
+                                    o algún detalle de tu pedido, comunícate con nosotros lo antes posible.
+                                </p>
+
+                                <p>
+                                    Para ayudarte, necesitaremos identificar tu compra y conocer
+                                    exactamente qué información deseas modificar.
+                                </p>
+
+                                <p>
+                                    Las modificaciones dependen del estado del pedido. Si todavía
+                                    se encuentra en preparación, podremos revisar si es posible realizar
+                                    el cambio. Si ya fue entregado al transportista, la modificación
+                                    puede dejar de estar disponible o depender de las opciones del servicio de envío.
+                                </p>
+
+                                <div class="faq-note">
+                                    Comprueba siempre tu dirección y número de contacto antes de finalizar
+                                    una compra. Una referencia clara facilita mucho la entrega.
+                                </div>
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>¿Puedo cancelar un pedido que ya realicé?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Si deseas cancelar una compra, debes comunicarte con nosotros
+                                    lo antes posible e indicarnos el motivo de tu solicitud.
+                                </p>
+
+                                <p>
+                                    Revisaremos el estado del pedido para determinar si todavía
+                                    es posible detener su preparación o despacho.
+                                    Una solicitud de cancelación no significa que el pedido
+                                    se encuentre cancelado automáticamente.
+                                </p>
+
+                                <p>
+                                    Si el paquete ya fue despachado o se encuentra en tránsito,
+                                    será necesario evaluar el caso de acuerdo con nuestras políticas
+                                    de compra, envío y devoluciones.
+                                </p>
+
+                                <p>
+                                    Si ya realizaste un pago, también revisaremos la situación
+                                    correspondiente antes de informarte los pasos a seguir.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>¿Cómo puedo consultar el estado de mi pedido?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Puedes consultar la información disponible en nuestra página
+                                    de <a href="seguimiento.html">seguimiento de pedidos</a>.
+                                    Allí podrás revisar las indicaciones habilitadas para conocer
+                                    el avance de tu compra.
+                                </p>
+
+                                <p>
+                                    Si tu pedido ya fue enviado, la información de seguimiento
+                                    dependerá de los datos y actualizaciones proporcionados
+                                    por la empresa de transporte.
+                                </p>
+
+                                <p>
+                                    Ten en cuenta que los movimientos de un paquete no siempre
+                                    se actualizan inmediatamente. Puede existir un intervalo
+                                    entre el despacho y la aparición de nuevos registros.
+                                </p>
+
+                                <p>
+                                    Si necesitas ayuda para interpretar el estado de tu envío,
+                                    escríbenos indicando los datos de tu pedido.
+                                </p>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- PAGOS -->
+
+                    <div class="faq-group" data-group="pagos">
+                        <h3 class="faq-group-title">Pagos y comprobantes</h3>
+
+                        <details class="faq-item">
+                            <summary>¿Qué medios de pago puedo utilizar?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Los medios de pago disponibles se mostrarán durante el proceso
+                                    de compra o podrán ser coordinados con nuestro equipo de atención.
+                                    Las opciones pueden depender de los medios habilitados para la tienda.
+                                </p>
+
+                                <p>
+                                    Antes de realizar un pago, verifica que el importe corresponda
+                                    al total de tu pedido y que estés utilizando el medio indicado
+                                    durante la coordinación o el proceso de compra.
+                                </p>
+
+                                <p>
+                                    Si tienes dudas sobre cómo pagar o necesitas confirmar
+                                    qué alternativas están disponibles, comunícate con nosotros
+                                    antes de efectuar la operación.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>¿Qué hago si realicé el pago, pero mi pedido no aparece confirmado?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Si realizaste el pago y todavía no recibes una confirmación,
+                                    te recomendamos conservar el comprobante y comunicarte con nosotros.
+                                </p>
+
+                                <p>
+                                    Para revisar lo sucedido, necesitaremos:
+                                </p>
+
+                                <ul>
+                                    <li>El nombre de la persona que realizó la compra.</li>
+                                    <li>La fecha y el importe de la operación.</li>
+                                    <li>El número o referencia del pedido, si lo tienes.</li>
+                                    <li>El comprobante o constancia del pago.</li>
+                                </ul>
+
+                                <p>
+                                    Con esta información podremos verificar la operación y orientarte
+                                    sobre el estado de tu pedido.
+                                </p>
+
+                                <div class="faq-note">
+                                    No compartas contraseñas, claves de acceso ni códigos de seguridad.
+                                    Para verificar un pago solo necesitamos los datos de la operación
+                                    y el comprobante correspondiente.
+                                </div>
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>¿Debo enviar mi comprobante de pago?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Si el proceso de compra o la coordinación con nuestro equipo
+                                    solicita acreditar el pago, deberás enviar el comprobante
+                                    por el canal indicado.
+                                </p>
+
+                                <p>
+                                    Antes de enviarlo, comprueba que la imagen o documento sea legible
+                                    y que permita identificar la fecha, el importe y la referencia
+                                    de la operación.
+                                </p>
+
+                                <p>
+                                    Conserva también una copia del comprobante hasta que tu pedido
+                                    haya sido confirmado y gestionado correctamente.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>¿Puedo solicitar un comprobante de mi compra?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Si necesitas el comprobante correspondiente a tu compra,
+                                    puedes comunicarte con nuestro equipo de atención.
+                                </p>
+
+                                <p>
+                                    Indícanos el nombre de la persona que realizó el pedido,
+                                    la fecha de compra y cualquier referencia que permita identificarlo.
+                                </p>
+
+                                <p>
+                                    Nuestro equipo podrá orientarte sobre la información necesaria
+                                    y el comprobante que corresponda según la operación realizada.
+                                </p>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- ENVÍOS -->
+
+                    <div class="faq-group" data-group="envios">
+                        <h3 class="faq-group-title">Envíos y entregas</h3>
+
+                        <details class="faq-item">
+                            <summary>¿Realizan envíos a todo el Perú?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Realizamos envíos a diferentes ciudades y regiones del Perú,
+                                    sujetos a la cobertura y disponibilidad de las empresas de transporte.
+                                </p>
+
+                                <p>
+                                    La posibilidad de enviar un pedido depende de que exista
+                                    un servicio disponible para el destino solicitado.
+                                    Por eso, si vives en una zona alejada, rural o con cobertura limitada,
+                                    te recomendamos consultar antes de completar tu compra.
+                                </p>
+
+                                <p>
+                                    Para verificar la disponibilidad, indícanos tu departamento,
+                                    provincia, distrito y, si es necesario, una referencia de ubicación.
+                                    Así podremos orientarte sobre las alternativas de envío.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>¿Cuánto cuesta el envío de mi compra?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    El costo de envío depende principalmente del destino,
+                                    la cobertura disponible y las condiciones del servicio de transporte.
+                                    Por eso, el importe puede variar entre una ciudad y otra.
+                                </p>
+
+                                <p>
+                                    Cuando completes tu compra, revisa el costo de envío que se indique
+                                    durante el proceso. Si el importe todavía no aparece o necesitas
+                                    confirmar una condición especial, puedes consultarnos.
+                                </p>
+
+                                <p>
+                                    Recuerda que ofrecemos <strong>envío gratis en compras mayores a S/ 150</strong>,
+                                    sujeto a cobertura y condiciones aplicables.
+                                </p>
+
+                                <div class="faq-note">
+                                    Si tu compra supera el importe indicado, consulta las condiciones
+                                    de cobertura antes de asumir que el beneficio aplica a cualquier destino.
+                                </div>
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>¿Cuánto tiempo tarda la preparación de mi pedido?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Después de recibir y gestionar tu compra, necesitamos un tiempo
+                                    para revisar los productos, verificar los datos y preparar
+                                    el paquete para su despacho.
+                                </p>
+
+                                <p>
+                                    El tiempo estimado de preparación es de
+                                    <strong>24 a 48 horas hábiles</strong>.
+                                </p>
+
+                                <p>
+                                    Este periodo corresponde a la preparación del pedido
+                                    y no debe confundirse con el tiempo que tarda el transportista
+                                    en llevarlo hasta tu destino.
+                                </p>
+
+                                <p>
+                                    En periodos de alta demanda, campañas comerciales o situaciones
+                                    excepcionales, la preparación podría requerir más tiempo.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>¿Cuánto demora en llegar mi pedido?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Una vez despachado, el tiempo estimado de entrega suele ser
+                                    de <strong>2 a 5 días hábiles</strong>, dependiendo de la ciudad,
+                                    la cobertura y el servicio de transporte utilizado.
+                                </p>
+
+                                <p>
+                                    Este plazo es referencial. Algunas localidades pueden requerir
+                                    más tiempo de traslado debido a la distancia, las rutas disponibles
+                                    o las condiciones operativas del transportista.
+                                </p>
+
+                                <p>
+                                    También pueden presentarse demoras por feriados, temporadas
+                                    de alta demanda, condiciones climáticas o situaciones ajenas
+                                    a nuestra operación.
+                                </p>
+
+                                <p>
+                                    Si tu paquete supera el plazo estimado, comunícate con nosotros
+                                    para revisar la información disponible y ayudarte a consultar
+                                    el estado del envío.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>¿Qué empresas utilizan para realizar los envíos?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Podemos utilizar servicios de transporte como
+                                    <strong>Olva Courier, Shalom u otras alternativas disponibles</strong>,
+                                    según el destino y las condiciones del envío.
+                                </p>
+
+                                <p>
+                                    No todos los transportistas tienen cobertura en las mismas zonas.
+                                    Por ese motivo, la empresa utilizada puede variar de acuerdo
+                                    con la ciudad o localidad a la que se dirige el paquete.
+                                </p>
+
+                                <p>
+                                    Si necesitas saber qué empresa podría realizar tu envío,
+                                    puedes consultarnos antes de comprar.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>¿Qué sucede si no estoy en casa cuando llega mi pedido?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Si no te encuentras disponible al momento de la entrega,
+                                    el procedimiento dependerá de las condiciones de la empresa
+                                    de transporte y del tipo de servicio contratado.
+                                </p>
+
+                                <p>
+                                    En algunos casos puede existir una nueva coordinación,
+                                    un intento adicional de entrega o la posibilidad de recoger
+                                    el paquete en un punto autorizado.
+                                </p>
+
+                                <p>
+                                    Para evitar inconvenientes, procura que los datos de contacto
+                                    estén correctos y que haya una persona disponible para recibir
+                                    el pedido cuando corresponda.
+                                </p>
+
+                                <p>
+                                    Si sabes que no podrás recibirlo, comunícate con nosotros
+                                    para revisar las alternativas disponibles.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>¿Qué debo hacer si mi pedido presenta un retraso?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Si tu pedido tarda más de lo estimado, primero revisa
+                                    la información de seguimiento disponible y comprueba
+                                    si existen actualizaciones recientes del transportista.
+                                </p>
+
+                                <p>
+                                    Si no hay novedades o el envío parece estar detenido,
+                                    contáctanos e indícanos tu número de pedido o los datos
+                                    que permitan identificar la compra.
+                                </p>
+
+                                <p>
+                                    Revisaremos la información disponible y, cuando corresponda,
+                                    te orientaremos sobre cómo consultar el estado del paquete
+                                    con la empresa encargada del traslado.
+                                </p>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- PRODUCTOS -->
+
+                    <div class="faq-group" data-group="productos">
+                        <h3 class="faq-group-title">Productos y cuidado de la piel</h3>
+
+                        <details class="faq-item">
+                            <summary>¿Los productos que venden son originales?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    En SkinBri Shop trabajamos con productos de procedencia confiable
+                                    y buscamos ofrecer artículos que cumplan con las características
+                                    e información proporcionadas por sus fabricantes.
+                                </p>
+
+                                <p>
+                                    Sabemos que la originalidad es especialmente importante
+                                    cuando se trata de productos para el cuidado de la piel.
+                                    Por eso, te recomendamos revisar la descripción de cada artículo,
+                                    su presentación y la información disponible antes de comprar.
+                                </p>
+
+                                <p>
+                                    Si tienes dudas sobre un producto, una marca, su presentación
+                                    o alguna característica específica, puedes escribirnos.
+                                    Estaremos encantados de orientarte.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>¿Cómo puedo saber qué producto es adecuado para mi tipo de piel?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Elegir productos adecuados comienza por conocer las necesidades
+                                    de tu piel. No todos los productos funcionan igual para todas
+                                    las personas, ya que cada piel puede presentar características
+                                    y necesidades diferentes.
+                                </p>
+
+                                <p>
+                                    Antes de elegir, considera los siguientes aspectos:
+                                </p>
+
+                                <ul>
+                                    <li><strong>Piel seca:</strong> puede necesitar productos que ayuden a mantener la hidratación y reforzar la barrera cutánea.</li>
+                                    <li><strong>Piel grasa:</strong> suele beneficiarse de fórmulas ligeras y productos adecuados para controlar el exceso de sebo.</li>
+                                    <li><strong>Piel mixta:</strong> puede requerir un equilibrio entre hidratación y control de brillo en distintas zonas del rostro.</li>
+                                    <li><strong>Piel sensible:</strong> conviene prestar especial atención a los ingredientes y evitar productos que puedan generar irritación.</li>
+                                    <li><strong>Piel normal:</strong> necesita una rutina equilibrada de limpieza, hidratación y protección solar.</li>
+                                </ul>
+
+                                <p>
+                                    También es importante identificar qué deseas tratar:
+                                    hidratación, textura irregular, manchas, exceso de grasa,
+                                    luminosidad u otras necesidades.
+                                </p>
+
+                                <p>
+                                    Puedes revisar las descripciones de nuestros productos
+                                    y sus ingredientes para comparar las alternativas disponibles.
+                                </p>
+
+                                <div class="faq-note">
+                                    Si tienes una condición dermatológica, alergias conocidas
+                                    o una reacción persistente, consulta con un dermatólogo
+                                    antes de incorporar nuevos productos.
+                                </div>
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>¿Puedo utilizar varios productos de skincare al mismo tiempo?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Sí, muchas rutinas combinan diferentes productos,
+                                    pero es importante incorporarlos de manera adecuada.
+                                    No se trata de utilizar la mayor cantidad posible,
+                                    sino de elegir productos compatibles con las necesidades de tu piel.
+                                </p>
+
+                                <p>
+                                    Una rutina básica suele incluir:
+                                </p>
+
+                                <ul>
+                                    <li><strong>Limpieza:</strong> ayuda a retirar impurezas, residuos y exceso de grasa.</li>
+                                    <li><strong>Hidratación:</strong> contribuye a mantener la piel confortable y equilibrada.</li>
+                                    <li><strong>Protección solar:</strong> ayuda a proteger la piel frente a la radiación ultravioleta durante el día.</li>
+                                </ul>
+
+                                <p>
+                                    Si deseas incorporar sérums, exfoliantes, retinoides u otros
+                                    productos con ingredientes activos, revisa sus indicaciones
+                                    y evita introducir demasiados productos nuevos al mismo tiempo.
+                                </p>
+
+                                <p>
+                                    Realizar una prueba de tolerancia cuando corresponda
+                                    y observar cómo responde tu piel puede ayudarte a identificar
+                                    posibles molestias.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>¿Cómo debo conservar correctamente mis productos?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    La conservación es importante para mantener las características
+                                    del producto durante el periodo indicado por el fabricante.
+                                    Un almacenamiento inadecuado puede afectar su estabilidad.
+                                </p>
+
+                                <p>
+                                    Para cuidar tus productos:
+                                </p>
+
+                                <ul>
+                                    <li>Mantenlos en un lugar fresco y seco, siguiendo las indicaciones del envase.</li>
+                                    <li>Evita exponerlos directamente al sol o a fuentes de calor.</li>
+                                    <li>Cierra correctamente los envases después de cada uso.</li>
+                                    <li>Evita introducir los dedos u objetos sucios en los productos.</li>
+                                    <li>No utilices artículos que presenten cambios inusuales de olor, color o textura.</li>
+                                    <li>Respeta la fecha de vencimiento y el periodo de uso después de abrir el envase.</li>
+                                </ul>
+
+                                <p>
+                                    Algunos productos pueden tener recomendaciones especiales
+                                    de almacenamiento. Por eso, revisa siempre las instrucciones
+                                    proporcionadas por el fabricante.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>¿Qué significa el periodo de uso después de abrir un producto?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Algunos cosméticos incluyen un símbolo de envase abierto
+                                    acompañado de un número y la letra M. Este símbolo indica
+                                    el periodo recomendado de uso después de abrir el producto.
+                                </p>
+
+                                <p>
+                                    Por ejemplo, si aparece <strong>12M</strong>, significa que
+                                    el fabricante indica un periodo de uso de 12 meses desde
+                                    la apertura del envase, siempre que se conserve correctamente.
+                                </p>
+
+                                <p>
+                                    Este dato no reemplaza la fecha de vencimiento ni las demás
+                                    indicaciones de seguridad. Si el producto cambia de aspecto,
+                                    olor o textura de manera inusual, evita seguir utilizándolo.
+                                </p>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- CAMBIOS Y DEVOLUCIONES -->
+
+                    <div class="faq-group" data-group="cambios">
+                        <h3 class="faq-group-title">Cambios y devoluciones</h3>
+
+                        <details class="faq-item">
+                            <summary>¿Puedo solicitar un cambio o devolución?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Las solicitudes de cambio o devolución se evalúan
+                                    de acuerdo con las condiciones establecidas en nuestras
+                                    políticas de compra.
+                                </p>
+
+                                <p>
+                                    Debido a que comercializamos productos de cuidado personal
+                                    y cosméticos, es importante considerar las condiciones
+                                    de conservación, higiene y seguridad de cada artículo.
+                                    Por ello, no todos los productos o situaciones necesariamente
+                                    pueden recibir el mismo tratamiento.
+                                </p>
+
+                                <p>
+                                    Antes de solicitar un cambio o devolución, te recomendamos
+                                    revisar nuestra página de
+                                    <a href="politicas.html">Políticas y Términos</a>,
+                                    donde encontrarás información sobre las condiciones aplicables.
+                                </p>
+
+                                <p>
+                                    Si necesitas orientación, comunícate con nosotros indicando
+                                    el número de pedido, el producto involucrado y el motivo
+                                    de tu solicitud.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>¿Qué hago si recibo un producto equivocado?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Si recibes un producto diferente al que compraste,
+                                    comunícate con nosotros lo antes posible para que podamos
+                                    revisar lo sucedido.
+                                </p>
+
+                                <p>
+                                    Para identificar el inconveniente, necesitaremos:
+                                </p>
+
+                                <ul>
+                                    <li>El número o referencia de tu pedido.</li>
+                                    <li>El nombre del producto que solicitaste.</li>
+                                    <li>El producto que recibiste.</li>
+                                    <li>Fotografías donde se vea claramente el artículo y su presentación.</li>
+                                </ul>
+
+                                <p>
+                                    Te recomendamos conservar el producto, su empaque
+                                    y los elementos recibidos hasta que revisemos tu solicitud.
+                                    Evita utilizarlo mientras se evalúa el caso.
+                                </p>
+
+                                <p>
+                                    Una vez revisada la información, te indicaremos
+                                    los pasos correspondientes de acuerdo con nuestras políticas.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>¿Qué hago si mi pedido llega dañado?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Si recibes un paquete con daños visibles o detectas
+                                    que un producto llegó en condiciones inadecuadas,
+                                    comunícate con nosotros para que podamos evaluar el caso.
+                                </p>
+
+                                <p>
+                                    Si es posible, conserva el empaque original y toma fotografías
+                                    de los siguientes elementos:
+                                </p>
+
+                                <ul>
+                                    <li>El paquete recibido y sus condiciones exteriores.</li>
+                                    <li>El empaque interior y la protección del producto.</li>
+                                    <li>El producto donde se observe claramente el daño.</li>
+                                    <li>La etiqueta de envío, si resulta necesaria para identificar el pedido.</li>
+                                </ul>
+
+                                <p>
+                                    Esta información nos ayudará a revisar lo ocurrido
+                                    y determinar los pasos que correspondan.
+                                </p>
+
+                                <p>
+                                    No deseches el empaque ni manipules innecesariamente
+                                    un producto que presenta daños hasta recibir orientación.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details class="faq-item">
+                            <summary>¿Cómo puedo presentar una solicitud de atención?</summary>
+                            <div class="faq-answer">
+                                <p>
+                                    Para atender tu consulta de manera ordenada,
+                                    puedes comunicarte con nosotros a través de los canales
+                                    de contacto disponibles en la tienda.
+                                </p>
+
+                                <p>
+                                    Te recomendamos incluir:
+                                </p>
+
+                                <ul>
+                                    <li>Tu nombre y los datos de contacto.</li>
+                                    <li>El número o referencia del pedido.</li>
+                                    <li>Una explicación clara de lo sucedido.</li>
+                                    <li>Fotografías o comprobantes cuando sean necesarios.</li>
+                                </ul>
+
+                                <p>
+                                    Cuanta más información relevante nos proporciones,
+                                    más fácil será identificar tu caso y orientarte.
+                                </p>
+
+                                <p>
+                                    Puedes consultar también nuestras
+                                    <a href="politicas.html">Políticas y Términos</a>
+                                    para conocer las condiciones aplicables a tu solicitud.
+                                </p>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- SIN RESULTADOS -->
+
+                    <div class="faq-empty" id="faq-empty">
+                        <strong>No encontramos esa respuesta</strong>
+                        <p>
+                            Intenta con otras palabras o selecciona una categoría diferente.
+                            Si todavía tienes dudas, puedes comunicarte directamente con nosotros.
+                        </p>
+                    </div>
+
+                </section>
+
+                <!-- =================================================
+                     CONTACTO FINAL
+                ================================================== -->
+
+                <section class="faq-help">
+                    <div>
+                        <span class="faq-help-label">Estamos para ayudarte</span>
+                        <h2>¿Todavía tienes alguna duda?</h2>
+                        <p>
+                            Si no encontraste la información que buscabas,
+                            escríbenos. Nuestro equipo podrá orientarte
+                            sobre tu compra, nuestros productos o cualquier consulta.
+                        </p>
+                    </div>
+
+                    <div class="faq-help-actions">
+                        <a
+                            class="faq-help-btn"
+                            href="https://wa.me/51942571921"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <span aria-hidden="true">☏</span>
+                            Hablar por WhatsApp
+                        </a>
+
+                        <a class="faq-help-btn secondary" href="contacto.html">
+                            Ir a contacto
+                        </a>
+                    </div>
+                </section>
+
+                <!-- ENLACES ÚTILES -->
+
+                <nav class="faq-useful" aria-label="Enlaces de ayuda">
+                    <a href="contacto.html">Contacto</a>
+                    <a href="seguimiento.html">Seguimiento de pedidos</a>
+                    <a href="politicas.html">Políticas y términos</a>
+                </nav>
+
+            </div>
+        </section>
+
+    </main>
+
+    <div id="site-footer"></div>
+
+    <!-- =====================================================
+         SCRIPTS COMPARTIDOS
+    ====================================================== -->
+
+    <script src="js/header.js"></script>
+    <script src="js/footer.js"></script>
+
+    <!-- =====================================================
+         FUNCIONALIDAD FAQ
+    ====================================================== -->
+
+    <script>
+        (() => {
+            'use strict';
+
+            const searchInput = document.getElementById('faq-search');
+            const clearButton = document.getElementById('faq-clear');
+            const categories = document.querySelectorAll('.faq-category');
+            const groups = document.querySelectorAll('.faq-group');
+            const items = document.querySelectorAll('.faq-item');
+            const results = document.getElementById('faq-results');
+            const emptyMessage = document.getElementById('faq-empty');
+
+            if (!searchInput || !clearButton || !results || !emptyMessage) {
+                return;
+            }
+
+            let activeCategory = 'all';
+
+            const normalize = (value) => {
+                return value
+                    .toLowerCase()
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .trim();
+            };
+
+            const filterQuestions = () => {
+                const search = normalize(searchInput.value);
+                let visibleCount = 0;
+
+                clearButton.style.display = search ? 'grid' : 'none';
+
+                groups.forEach(group => {
+                    const categoryMatches =
+                        activeCategory === 'all' ||
+                        activeCategory === group.dataset.group;
+
+                    let groupVisibleCount = 0;
+
+                    group.querySelectorAll('.faq-item').forEach(item => {
+                        const question = normalize(item.textContent);
+                        const matchesSearch = !search || question.includes(search);
+                        const visible = categoryMatches && matchesSearch;
+
+                        item.style.display = visible ? '' : 'none';
+
+                        if (!visible) {
+                            item.open = false;
+                        }
+
+                        if (visible) {
+                            visibleCount++;
+                            groupVisibleCount++;
+                        }
+                    });
+
+                    group.style.display =
+                        groupVisibleCount > 0 ? '' : 'none';
+                });
+
+                results.textContent =
+                    visibleCount === 1
+                        ? '1 pregunta'
+                        : `${visibleCount} preguntas`;
+
+                emptyMessage.style.display =
+                    visibleCount === 0 ? 'block' : 'none';
+            };
+
+            categories.forEach(button => {
+                button.addEventListener('click', () => {
+                    activeCategory = button.dataset.category;
+
+                    categories.forEach(category => {
+                        const selected = category === button;
+
+                        category.classList.toggle('active', selected);
+                        category.setAttribute('aria-pressed', String(selected));
+                    });
+
+                    searchInput.value = '';
+                    filterQuestions();
+
+                    document.querySelector('.faq-questions-section')
+                        .scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                });
+            });
+
+            searchInput.addEventListener('input', filterQuestions);
+
+            clearButton.addEventListener('click', () => {
+                searchInput.value = '';
+                filterQuestions();
+                searchInput.focus();
+            });
+
+            items.forEach(item => {
+                item.addEventListener('toggle', () => {
+                    if (!item.open) return;
+
+                    const parentGroup = item.closest('.faq-group');
+
+                    parentGroup.querySelectorAll('.faq-item').forEach(other => {
+                        if (other !== item) {
+                            other.open = false;
+                        }
+                    });
+                });
+            });
+
+            categories.forEach(category => {
+                category.setAttribute(
+                    'aria-pressed',
+                    String(category.classList.contains('active'))
+                );
+            });
+
+            filterQuestions();
+
+        })();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Finalizar pedido | Tienda</title>
+    <meta name="description" content="Completa tus datos y envía tu pedido por WhatsApp.">
+
+    <base href="/tienda/">
+
+    <link rel="stylesheet" href="tienda.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="checkout-page">
+
+    <div id="site-header"></div>
+
+    <main class="checkout-main">
+
+        <section class="checkout-hero">
+            <span class="checkout-eyebrow">UN ÚLTIMO PASO</span>
+            <h1>Finaliza tu pedido</h1>
+            <p>Completa tus datos y envíanos tu pedido por WhatsApp. Nos pondremos en contacto contigo para coordinar los detalles.</p>
+        </section>
+
+        <div class="checkout-layout">
+
+            <!-- FORMULARIO -->
+            <section class="checkout-form-section">
+
+                <form id="checkout-form" novalidate>
+
+                    <div class="checkout-section-heading">
+                        <span class="checkout-step">01</span>
+                        <div>
+                            <h2>Tus datos</h2>
+                            <p>¿A quién entregamos el pedido?</p>
+                        </div>
+                    </div>
+
+                    <div class="checkout-fields">
+
+                        <div class="checkout-field checkout-field-full">
+                            <label for="customer-name">Nombre completo *</label>
+                            <input
+                                type="text"
+                                id="customer-name"
+                                name="name"
+                                placeholder="Escribe tu nombre"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
+
+                        <div class="checkout-field">
+                            <label for="customer-phone">Teléfono *</label>
+                            <input
+                                type="tel"
+                                id="customer-phone"
+                                name="phone"
+                                placeholder="Tu número de celular"
+                                autocomplete="tel"
+                                required
+                            >
+                        </div>
+
+                        <div class="checkout-field">
+                            <label for="customer-email">Correo electrónico</label>
+                            <input
+                                type="email"
+                                id="customer-email"
+                                name="email"
+                                placeholder="correo@ejemplo.com"
+                                autocomplete="email"
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="checkout-divider"></div>
+
+                    <div class="checkout-section-heading">
+                        <span class="checkout-step">02</span>
+                        <div>
+                            <h2>Entrega</h2>
+                            <p>Cuéntanos dónde y cómo deseas recibir tu pedido.</p>
+                        </div>
+                    </div>
+
+                    <div class="checkout-fields">
+
+                        <div class="checkout-field checkout-field-full">
+                            <label for="delivery-method">Método de entrega *</label>
+                            <select id="delivery-method" name="delivery" required>
+                                <option value="">Selecciona una opción</option>
+                                <option value="Delivery a domicilio">Delivery a domicilio</option>
+                                <option value="Recojo coordinado">Recojo coordinado</option>
+                                <option value="Envío a provincia">Envío a provincia</option>
+                            </select>
+                        </div>
+
+                        <!-- 🔧 FIX: la dirección se muestra/oculta según el método -->
+                        <div class="checkout-field checkout-field-full" id="delivery-address-wrap" hidden>
+                            <label for="customer-address">Dirección de entrega *</label>
+                            <input
+                                type="text"
+                                id="customer-address"
+                                name="address"
+                                placeholder="Avenida, calle, número, urbanización..."
+                                autocomplete="street-address"
+                            >
+                        </div>
+
+                        <div class="checkout-field checkout-field-full">
+                            <label for="customer-reference">Referencia o indicaciones</label>
+                            <textarea
+                                id="customer-reference"
+                                name="reference"
+                                rows="3"
+                                placeholder="Ejemplo: cerca del parque, puerta blanca..."
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="checkout-divider"></div>
+
+                    <div class="checkout-section-heading">
+                        <span class="checkout-step">03</span>
+                        <div>
+                            <h2>Información adicional</h2>
+                            <p>¿Hay algo más que debamos saber?</p>
+                        </div>
+                    </div>
+
+                    <div class="checkout-field checkout-field-full">
+                        <label for="customer-notes">Notas del pedido</label>
+                        <textarea
+                            id="customer-notes"
+                            name="notes"
+                            rows="3"
+                            placeholder="Escribe aquí alguna indicación adicional..."
+                        ></textarea>
+                    </div>
+
+                    <label class="checkout-consent">
+                        <input type="checkbox" id="checkout-privacy" required>
+                        <span>Confirmo que mis datos son correctos y autorizo su uso para coordinar este pedido.</span>
+                    </label>
+
+                    <button type="submit" class="checkout-whatsapp-btn" id="checkout-submit">
+                        <span>Enviar pedido por WhatsApp</span>
+                        <span aria-hidden="true">↗</span>
+                    </button>
+
+                    <p class="checkout-disclaimer">
+                        Tu pedido se enviará por WhatsApp. La disponibilidad, el costo de envío y el pago se coordinarán directamente contigo.
+                    </p>
+
+                </form>
+
+            </section>
+
+            <!-- RESUMEN -->
+            <aside class="checkout-summary">
+
+                <div class="checkout-summary-inner">
+
+                    <span class="checkout-summary-eyebrow">TU COMPRA</span>
+                    <h2>Resumen del pedido</h2>
+
+                    <!-- 🔧 FIX: aria-live para anunciar cambios del carrito -->
+                    <div id="checkout-items" class="checkout-items" aria-live="polite">
+                        <p class="checkout-loading">Cargando tu carrito...</p>
+                    </div>
+
+                    <div class="checkout-summary-divider"></div>
+
+                    <div class="checkout-total-line">
+                        <span>Subtotal</span>
+                        <strong id="checkout-subtotal">S/ 0.00</strong>
+                    </div>
+
+                    <div class="checkout-total-line checkout-shipping-line">
+                        <span>Envío</span>
+                        <span>Por coordinar</span>
+                    </div>
+
+                    <div class="checkout-grand-total">
+                        <span>Total de productos</span>
+                        <strong id="checkout-total">S/ 0.00</strong>
+                    </div>
+
+                    <div class="checkout-summary-note">
+                        <span aria-hidden="true">♡</span>
+                        <p>El costo de envío y los detalles del pago se confirmarán contigo por WhatsApp.</p>
+                    </div>
+
+                    <a href="carrito.html" class="checkout-back-link">
+                        ← Volver al carrito
+                    </a>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="/tienda/js/header.js"></script>
+    <script src="js/footer.js"></script>
+    <script src="js/tienda.js"></script>
+
+    <script>
+    (() => {
+        'use strict';
+
+        const WHATSAPP = '51942571921';
+        const CART_KEY = 'tienda-cart';
+        const CART_KEY_ANTERIOR = 'skinbri_cart';
+
+        const form = document.getElementById('checkout-form');
+        const itemsContainer = document.getElementById('checkout-items');
+        const subtotalElement = document.getElementById('checkout-subtotal');
+        const totalElement = document.getElementById('checkout-total');
+        const submitButton = document.getElementById('checkout-submit');
+
+        const deliveryMethod = document.getElementById('delivery-method');
+        const addressWrap = document.getElementById('delivery-address-wrap');
+        const addressInput = document.getElementById('customer-address');
+
+        let currentCart = [];
+
+        function formatPrice(value) {
+            return 'S/ ' + Number(value || 0).toFixed(2);
+        }
+
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, character => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            })[character]);
+        }
+
+        // 🔧 FIX: número robusto (acepta "S/ 12,50" o 12.5)
+        function numero(value) {
+            if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
+            const limpio = String(value ?? '').replace(/[^\d,.-]/g, '').replace(',', '.');
+            const n = Number(limpio);
+            return Number.isFinite(n) ? n : 0;
+        }
+
+        // 🔧 FIX: lee el carrito aceptando array plano u objeto {items:[...]}
+        function getCart() {
+            const claves = [CART_KEY, CART_KEY_ANTERIOR];
+
+            for (const clave of claves) {
+                try {
+                    const raw = localStorage.getItem(clave);
+                    if (!raw) continue;
+
+                    const parsed = JSON.parse(raw);
+                    const items = Array.isArray(parsed)
+                        ? parsed
+                        : (Array.isArray(parsed?.items) ? parsed.items : []);
+
+                    const limpios = items.filter(i => i && typeof i === 'object');
+                    if (limpios.length) return limpios;
+                } catch (error) {
+                    // sigue con la siguiente clave
+                }
+            }
+
+            return [];
+        }
+
+        // 🔧 FIX: helpers flexibles de campos
+        function getProductName(item) {
+            return item.name || item.title || item.nombre || 'Producto';
+        }
+
+        function getProductPrice(item) {
+            return numero(
+                item.price ?? item.precio ?? item.salePrice ?? item.precioOferta ?? 0
+            );
+        }
+
+        function getProductQuantity(item) {
+            const q = numero(item.qty ?? item.cantidad ?? item.quantity ?? 1);
+            return Math.max(1, q);
+        }
+
+        function getProductImage(item) {
+            const f = String(item.image ?? item.imagen ?? item.foto ?? item.imageUrl ?? '');
+            return /^(data:image\/|https?:\/\/|\/|\.\/|\.\.\/)/i.test(f) ? f : '';
+        }
+
+        function renderCheckout() {
+            currentCart = getCart();
+
+            if (!currentCart.length) {
+                itemsContainer.innerHTML = `
+                    <div class="checkout-empty">
+                        <p>Tu carrito está vacío.</p>
+                        <a href="catalogo.html">Explorar productos →</a>
+                    </div>
+                `;
+
+                subtotalElement.textContent = formatPrice(0);
+                totalElement.textContent = formatPrice(0);
+                submitButton.disabled = true;
+                return;
+            }
+
+            submitButton.disabled = false;
+
+            let subtotal = 0;
+
+            itemsContainer.innerHTML = currentCart.map(item => {
+                const name = getProductName(item);
+                const price = getProductPrice(item);
+                const quantity = getProductQuantity(item);
+                const lineTotal = price * quantity;
+                const image = getProductImage(item);
+
+                subtotal += lineTotal;
+
+                // 🔧 FIX: miniatura opcional en el resumen
+                const thumb = image
+                    ? `<span class="checkout-item-thumb" style="background-image:url('${escapeHTML(image)}')" aria-hidden="true"></span>`
+                    : '';
+
+                return `
+                    <div class="checkout-item">
+                        ${thumb}
+                        <div class="checkout-item-info">
+                            <strong>${escapeHTML(name)}</strong>
+                            <span>${quantity} × ${formatPrice(price)}</span>
+                        </div>
+                        <strong class="checkout-item-price">
+                            ${formatPrice(lineTotal)}
+                        </strong>
+                    </div>
+                `;
+            }).join('');
+
+            subtotalElement.textContent = formatPrice(subtotal);
+            totalElement.textContent = formatPrice(subtotal);
+        }
+
+        // 🔧 FIX: mostrar/ocultar dirección según método, y limpiar required
+        function actualizarDireccion() {
+            const selected = deliveryMethod.value;
+
+            const requiresAddress =
+                selected === 'Delivery a domicilio' ||
+                selected === 'Envío a provincia';
+
+            addressWrap.hidden = !requiresAddress;
+            addressInput.required = requiresAddress;
+
+            if (!requiresAddress) {
+                addressInput.value = '';
+            }
+        }
+
+        deliveryMethod.addEventListener('change', actualizarDireccion);
+        actualizarDireccion();
+
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+
+            currentCart = getCart();
+
+            if (!currentCart.length) {
+                alert('Tu carrito está vacío. Agrega productos antes de continuar.');
+                renderCheckout();
+                return;
+            }
+
+            // 🔧 FIX: validación nativa completa (incluye required y checkbox)
+            if (!form.reportValidity()) return;
+
+            const data = new FormData(form);
+
+            const name = String(data.get('name') || '').trim();
+            const phone = String(data.get('phone') || '').trim();
+            const email = String(data.get('email') || '').trim();
+            const delivery = String(data.get('delivery') || '');
+            const address = String(data.get('address') || '').trim();
+            const reference = String(data.get('reference') || '').trim();
+            const notes = String(data.get('notes') || '').trim();
+
+            const subtotal = currentCart.reduce((sum, item) => {
+                return sum + getProductPrice(item) * getProductQuantity(item);
+            }, 0);
+
+            let message = `¡Hola! Quiero realizar el siguiente pedido:\n\n`;
+
+            message += `*DATOS DEL CLIENTE*\n`;
+            message += `Nombre: ${name}\n`;
+            message += `Teléfono: ${phone}\n`;
+
+            if (email) message += `Correo: ${email}\n`;
+
+            message += `\n*ENTREGA*\n`;
+            message += `Método: ${delivery}\n`;
+
+            if (address) message += `Dirección: ${address}\n`;
+            if (reference) message += `Referencia: ${reference}\n`;
+
+            message += `\n*PRODUCTOS*\n`;
+
+            currentCart.forEach(item => {
+                const quantity = getProductQuantity(item);
+                const price = getProductPrice(item);
+
+                message += `• ${getProductName(item)}\n`;
+                message += `  Cantidad: ${quantity}\n`;
+                message += `  Precio: ${formatPrice(price)}\n`;
+                message += `  Importe: ${formatPrice(price * quantity)}\n\n`;
+            });
+
+            message += `*Subtotal: ${formatPrice(subtotal)}*\n`;
+            message += `Envío: Por coordinar\n`;
+
+            if (notes) {
+                message += `\n*NOTAS*\n${notes}\n`;
+            }
+
+            message += `\nQuedo atento/a a la confirmación de mi pedido.`;
+
+            const whatsappURL =
+                `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+
+            window.open(whatsappURL, '_blank', 'noopener,noreferrer');
+        });
+
+        // 🔧 FIX: sincroniza si el carrito cambia en otra pestaña
+        window.addEventListener('storage', event => {
+            if (event.key === CART_KEY || event.key === CART_KEY_ANTERIOR) {
+                renderCheckout();
+            }
+        });
+
+        // 🔧 FIX: sincroniza si el mini-carrito del header modifica el carrito
+        window.addEventListener('sb:cart', renderCheckout);
+
+        // 🔧 FIX: el header puede tardar en montar; reintentamos un par de veces
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', renderCheckout);
+        } else {
+            renderCheckout();
+        }
+
+        // Sincroniza también si el header carga después
+        setTimeout(renderCheckout, 400);
+
+    })();
+    </script>
+
+</body>
+</html>
