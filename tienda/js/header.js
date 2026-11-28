@@ -434,7 +434,7 @@ body.sb-menu-open,body.sb-drawer-open{overflow:hidden}
     }
 
     if (location.pathname.includes('/tienda/')) {
-      return '/tienda/';
+      return location.pathname.slice(0, location.pathname.indexOf('/tienda/') + 8);
     }
 
     return '';
