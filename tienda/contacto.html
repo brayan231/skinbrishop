@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contacto | SkinBri Shop</title>
+<meta name="description" content="Estamos aquí para ayudarte. Contacta con SkinBri Shop por WhatsApp o correo electrónico, o envíanos tu consulta mediante nuestro formulario.">
+<meta name="theme-color" content="#faf8f5">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tienda.css">
+
+<style>
+:root{
+--ct-bg:#faf8f5;
+--ct-paper:#fff;
+--ct-ink:#21191d;
+--ct-text:#746970;
+--ct-rose:#d9558c;
+--ct-dark:#b83e72;
+--ct-soft:#fbeaf0;
+--ct-line:#eadfe3;
+--ct-serif:"Cormorant Garamond",Georgia,serif;
+--ct-sans:"Inter",system-ui,sans-serif;
+}
+body.page-contacto{
+margin:0;
+background:var(--ct-bg);
+color:var(--ct-ink);
+font-family:var(--ct-sans);
+-webkit-font-smoothing:antialiased;
+}
+.page-contacto *{box-sizing:border-box}
+.page-contacto a{color:inherit}
+.page-contacto button,.page-contacto input,.page-contacto textarea{font:inherit}
+.ct-hero{
+position:relative;
+overflow:hidden;
+padding:85px 24px 65px;
+text-align:center;
+background:linear-gradient(180deg,#fff 0%,#faf8f5 100%);
+}
+.ct-hero:before,.ct-hero:after{
+content:"";
+position:absolute;
+width:230px;
+height:230px;
+border:1px solid rgba(217,85,140,.12);
+border-radius:50%;
+pointer-events:none;
+}
+.ct-hero:before{top:-145px;left:-85px}
+.ct-hero:after{right:-100px;bottom:-155px}
+.ct-eyebrow{
+display:inline-flex;
+align-items:center;
+gap:9px;
+margin-bottom:15px;
+color:var(--ct-dark);
+font-size:11px;
+font-weight:700;
+letter-spacing:.2em;
+text-transform:uppercase;
+}
+.ct-eyebrow:before,.ct-eyebrow:after{
+content:"";
+width:22px;
+height:1px;
+background:var(--ct-rose);
+}
+.ct-hero h1{
+margin:0 0 14px;
+font-family:var(--ct-serif);
+font-size:clamp(44px,6vw,72px);
+font-weight:600;
+line-height:1;
+letter-spacing:-.025em;
+}
+.ct-hero p{
+max-width:590px;
+margin:0 auto;
+color:var(--ct-text);
+font-size:15px;
+line-height:1.9;
+}
+.ct-container{
+display:grid;
+grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+gap:65px;
+width:min(1120px,calc(100% - 48px));
+margin:0 auto;
+padding:25px 0 100px;
+align-items:start;
+}
+.ct-info{display:flex;flex-direction:column;gap:0}
+.ct-info-heading{margin:0 0 27px}
+.ct-info-heading h2{
+margin:0 0 9px;
+font-family:var(--ct-serif);
+font-size:35px;
+font-weight:600;
+}
+.ct-info-heading p{
+margin:0;
+color:var(--ct-text);
+font-size:13px;
+line-height:1.8;
+}
+.ct-card{
+display:flex;
+align-items:center;
+gap:19px;
+padding:22px 0;
+border-bottom:1px solid var(--ct-line);
+}
+.ct-icon{
+display:flex;
+align-items:center;
+justify-content:center;
+flex-shrink:0;
+width:49px;
+height:49px;
+border-radius:50%;
+background:var(--ct-soft);
+color:var(--ct-dark);
+}
+.ct-icon svg{width:21px;height:21px}
+.ct-card-content{min-width:0}
+.ct-card h3{
+margin:0 0 6px;
+color:var(--ct-text);
+font-size:10px;
+font-weight:700;
+letter-spacing:.15em;
+text-transform:uppercase;
+}
+.ct-card p{
+margin:0;
+font-size:14px;
+font-weight:600;
+line-height:1.7;
+overflow-wrap:anywhere;
+}
+.ct-card a{text-decoration:none;transition:color .2s}
+.ct-card a:hover{color:var(--ct-rose)}
+.ct-social{
+position:relative;
+overflow:hidden;
+margin-top:30px;
+padding:29px 30px;
+background:var(--ct-ink);
+color:#fff;
+border-radius:3px 35px 3px 35px;
+}
+.ct-social:after{
+content:"";
+position:absolute;
+right:-48px;
+bottom:-75px;
+width:170px;
+height:170px;
+border:1px solid rgba(255,255,255,.12);
+border-radius:50%;
+}
+.ct-social h3{
+position:relative;
+z-index:1;
+margin:0 0 9px;
+font-family:var(--ct-serif);
+font-size:29px;
+font-weight:600;
+}
+.ct-social p{
+position:relative;
+z-index:1;
+max-width:290px;
+margin:0;
+color:rgba(255,255,255,.72);
+font-size:12px;
+line-height:1.8;
+}
+.ct-social a{
+position:relative;
+z-index:1;
+display:inline-flex;
+align-items:center;
+gap:9px;
+margin-top:19px;
+color:#fff;
+font-size:12px;
+font-weight:600;
+text-decoration:none;
+}
+.ct-social a:hover{color:#f3b9d0}
+.ct-social a svg{width:17px;height:17px}
+.ct-form-wrapper{
+padding:42px;
+background:var(--ct-paper);
+border:1px solid var(--ct-line);
+border-radius:3px 35px 3px 35px;
+box-shadow:0 18px 55px rgba(52,31,40,.045);
+}
+.ct-form-heading{margin-bottom:29px}
+.ct-form-heading span{
+display:block;
+margin-bottom:9px;
+color:var(--ct-dark);
+font-size:10px;
+font-weight:700;
+letter-spacing:.18em;
+text-transform:uppercase;
+}
+.ct-form-heading h2{
+margin:0 0 9px;
+font-family:var(--ct-serif);
+font-size:clamp(32px,4vw,42px);
+font-weight:600;
+line-height:1.1;
+}
+.ct-form-heading p{
+margin:0;
+color:var(--ct-text);
+font-size:13px;
+line-height:1.8;
+}
+.ct-form{display:flex;flex-direction:column;gap:19px}
+.ct-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ct-field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ct-field label{
+color:#594d53;
+font-size:11px;
+font-weight:700;
+letter-spacing:.035em;
+}
+.ct-field input,.ct-field textarea{
+width:100%;
+min-width:0;
+padding:14px 15px;
+border:1px solid var(--ct-line);
+border-radius:7px;
+outline:none;
+background:#fcfaf9;
+color:var(--ct-ink);
+font-size:13px;
+transition:border-color .2s,background .2s,box-shadow .2s;
+}
+.ct-field input{height:48px}
+.ct-field textarea{
+min-height:135px;
+resize:vertical;
+line-height:1.7;
+}
+.ct-field input::placeholder,.ct-field textarea::placeholder{color:#b1a5aa}
+.ct-field input:focus,.ct-field textarea:focus{
+border-color:var(--ct-rose);
+background:#fff;
+box-shadow:0 0 0 3px rgba(217,85,140,.09);
+}
+.ct-field input[aria-invalid="true"],.ct-field textarea[aria-invalid="true"]{
+border-color:#c74747;
+}
+.ct-privacy{
+display:flex;
+align-items:flex-start;
+gap:9px;
+color:var(--ct-text);
+font-size:11px;
+line-height:1.7;
+}
+.ct-privacy svg{
+width:15px;
+height:15px;
+flex-shrink:0;
+margin-top:2px;
+color:var(--ct-dark);
+}
+.ct-submit{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:12px;
+width:100%;
+min-height:53px;
+margin-top:4px;
+padding:14px 22px;
+border:0;
+border-radius:7px;
+background:var(--ct-ink);
+color:#fff;
+font-size:12px;
+font-weight:700;
+letter-spacing:.04em;
+cursor:pointer;
+transition:background .25s,transform .25s,opacity .2s;
+}
+.ct-submit:hover:not(:disabled){
+background:var(--ct-dark);
+transform:translateY(-2px);
+}
+.ct-submit:disabled{opacity:.65;cursor:wait}
+.ct-submit svg{width:17px;height:17px}
+.ct-status{
+display:none;
+margin-top:15px;
+padding:13px 15px;
+border-radius:7px;
+font-size:12px;
+line-height:1.7;
+}
+.ct-status.is-error{
+display:block;
+background:#fff0f0;
+color:#a52c36;
+border:1px solid #f3d0d0;
+}
+.ct-success{
+display:none;
+padding:35px 10px;
+text-align:center;
+}
+.ct-success-icon{
+display:flex;
+align-items:center;
+justify-content:center;
+width:65px;
+height:65px;
+margin:0 auto 20px;
+border-radius:50%;
+background:var(--ct-soft);
+color:var(--ct-dark);
+}
+.ct-success-icon svg{width:30px;height:30px}
+.ct-success h2{
+margin:0 0 10px;
+font-family:var(--ct-serif);
+font-size:39px;
+font-weight:600;
+}
+.ct-success p{
+max-width:360px;
+margin:0 auto;
+color:var(--ct-text);
+font-size:13px;
+line-height:1.8;
+}
+.ct-success button{
+margin-top:23px;
+padding:12px 20px;
+border:1px solid var(--ct-line);
+border-radius:6px;
+background:#fff;
+color:var(--ct-ink);
+font-size:12px;
+font-weight:600;
+cursor:pointer;
+}
+.ct-success button:hover{border-color:var(--ct-rose);color:var(--ct-dark)}
+.ct-trap{
+position:absolute!important;
+left:-9999px!important;
+width:1px!important;
+height:1px!important;
+overflow:hidden!important;
+}
+@media(max-width:850px){
+.ct-container{grid-template-columns:1fr;gap:45px;max-width:650px}
+.ct-info-heading{margin-bottom:15px}
+.ct-form-wrapper{padding:35px}
+}
+@media(max-width:560px){
+.ct-hero{padding:65px 22px 48px}
+.ct-hero h1{font-size:49px}
+.ct-hero p{font-size:13px}
+.ct-container{width:calc(100% - 36px);padding:15px 0 65px;gap:35px}
+.ct-info-heading h2{font-size:31px}
+.ct-card{gap:14px;padding:18px 0}
+.ct-icon{width:44px;height:44px}
+.ct-card p{font-size:13px}
+.ct-social{padding:25px 23px}
+.ct-form-wrapper{padding:27px 20px;border-radius:3px 25px 3px 25px}
+.ct-row{grid-template-columns:1fr;gap:19px}
+.ct-form-heading h2{font-size:35px}
+}
+@media(prefers-reduced-motion:reduce){
+.page-contacto *{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+</head>
+
+<body class="page-contacto">
+
+<div id="site-header"></div>
+
+<main id="contenido">
+<section class="ct-hero">
+<div class="ct-eyebrow">Estamos para ayudarte</div>
+<h1>Hablemos</h1>
+<p>Tu experiencia y el cuidado de tu piel nos importan. Si tienes alguna consulta sobre nuestros productos, tu pedido o tu rutina de cuidado facial, estaremos encantados de atenderte.</p>
+</section>
+
+<section class="ct-container" aria-label="Información de contacto y formulario">
+
+<div class="ct-info">
+<div class="ct-info-heading">
+<h2>Conectemos</h2>
+<p>Elige el medio que prefieras para comunicarte con nuestro equipo.</p>
+</div>
+
+<div class="ct-card">
+<div class="ct-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/>
+</svg>
+</div>
+<div class="ct-card-content">
+<h3>WhatsApp</h3>
+<p><a href="https://wa.me/51942571921" target="_blank" rel="noopener noreferrer">+51 942 571 921</a></p>
+</div>
+</div>
+
+<div class="ct-card">
+<div class="ct-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<rect x="2" y="4" width="20" height="16" rx="2"/>
+<path d="m22 7-10 7L2 7"/>
+</svg>
+</div>
+<div class="ct-card-content">
+<h3>Correo electrónico</h3>
+<p><a href="mailto:hola@skinbrishop.com">hola@skinbrishop.com</a></p>
+</div>
+</div>
+
+<div class="ct-card">
+<div class="ct-icon" aria-hidden="true">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="10"/>
+<path d="M12 6v6l4 2"/>
+</svg>
+</div>
+<div class="ct-card-content">
+<h3>Horario de atención</h3>
+<p>Lunes a sábado<br>9:00 a. m. – 8:00 p. m.</p>
+</div>
+</div>
+
+<div class="ct-social">
+<h3>Estamos cerca de ti</h3>
+<p>¿Prefieres una atención más directa? Escríbenos por WhatsApp y conversemos sobre lo que necesitas.</p>
+<a href="https://wa.me/51942571921" target="_blank" rel="noopener noreferrer">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/>
+</svg>
+Escribir por WhatsApp
+</a>
+</div>
+</div>
+
+<div class="ct-form-wrapper">
+<div id="ct-form-container">
+<div class="ct-form-heading">
+<span>Atención personalizada</span>
+<h2>Envíanos un mensaje</h2>
+<p>Cuéntanos en qué podemos ayudarte. Nuestro equipo revisará tu consulta y te responderá en menos de 24 horas.</p>
+</div>
+
+<form class="ct-form" id="ct-form">
+<div class="ct-trap" aria-hidden="true">
+<label for="ct-website">No completar este campo</label>
+<input type="text" id="ct-website" name="website" tabindex="-1" autocomplete="off">
+</div>
+
+<div class="ct-row">
+<div class="ct-field">
+<label for="ct-nombre">Nombre completo *</label>
+<input type="text" id="ct-nombre" name="nombre" placeholder="Tu nombre" autocomplete="name" maxlength="100" required>
+</div>
+<div class="ct-field">
+<label for="ct-email">Correo electrónico *</label>
+<input type="email" id="ct-email" name="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" maxlength="150" required>
+</div>
+</div>
+
+<div class="ct-field">
+<label for="ct-asunto">Asunto *</label>
+<input type="text" id="ct-asunto" name="asunto" placeholder="Ej. Consulta sobre un producto" maxlength="150" required>
+</div>
+
+<div class="ct-field">
+<label for="ct-mensaje">Tu mensaje *</label>
+<textarea id="ct-mensaje" name="mensaje" placeholder="Escribe aquí tu consulta..." minlength="5" maxlength="3000" required></textarea>
+</div>
+
+<div class="ct-privacy">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="4" y="10" width="16" height="11" rx="2"/>
+<path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+</svg>
+<span>Utilizaremos tus datos únicamente para atender tu consulta y comunicarnos contigo.</span>
+</div>
+
+<button type="submit" class="ct-submit" id="ct-btn">
+<span>Enviar mensaje</span>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="m22 2-7 20-4-9-9-4Z"/>
+<path d="M22 2 11 13"/>
+</svg>
+</button>
+<div class="ct-status" id="ct-status" role="alert" aria-live="polite"></div>
+</form>
+</div>
+
+<div class="ct-success" id="ct-success" role="status" aria-live="polite">
+<div class="ct-success-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="m5 12 4 4L19 6"/>
+</svg>
+</div>
+<h2>¡Mensaje recibido!</h2>
+<p>Gracias por comunicarte con nosotros. Hemos recibido tu consulta y nuestro equipo te responderá a la brevedad.</p>
+<button type="button" id="ct-new-message">Enviar otro mensaje</button>
+</div>
+</div>
+
+</section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="js/header.js"></script>
+<script src="js/footer.js"></script>
+
+<script>
+(() => {
+'use strict';
+
+const form = document.getElementById('ct-form');
+if (!form) return;
+
+const btn = document.getElementById('ct-btn');
+const container = document.getElementById('ct-form-container');
+const success = document.getElementById('ct-success');
+const status = document.getElementById('ct-status');
+const newMessageBtn = document.getElementById('ct-new-message');
+const startTime = Date.now();
+
+const FIREBASE_VERSION = '10.14.1';
+
+function loadScript(src) {
+return new Promise((resolve, reject) => {
+const url = new URL(src, document.baseURI).href;
+const existing = [...document.scripts].find(script => script.src === url);
+
+if (existing) {
+if (existing.dataset.loaded === 'true') return resolve();
+if (existing.dataset.failed === 'true') return reject(new Error('No se pudo cargar una dependencia de Firebase.'));
+existing.addEventListener('load', resolve, {once:true});
+existing.addEventListener('error', reject, {once:true});
+return;
+}
+
+const script = document.createElement('script');
+script.src = src;
+script.async = true;
+
+script.onload = () => {
+script.dataset.loaded = 'true';
+resolve();
+};
+
+script.onerror = () => {
+script.dataset.failed = 'true';
+reject(new Error('No se pudo cargar una dependencia de Firebase.'));
+};
+
+document.head.appendChild(script);
+});
+}
+
+async function initializeFirebase() {
+if (!window.firebase) {
+await loadScript(`https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/firebase-app-compat.js`);
+}
+
+if (!window.firebase.database) {
+await loadScript(`https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/firebase-database-compat.js`);
+}
+
+if (!window.firebase.apps.length) {
+await loadScript('js/firebase-config.js');
+
+const config = window.firebaseConfig ||
+(typeof firebaseConfig !== 'undefined' ? firebaseConfig : null);
+
+if (!config) {
+throw new Error('No se encontró la configuración de Firebase.');
+}
+
+window.firebase.initializeApp(config);
+}
+
+if (!window.firebase.database) {
+throw new Error('Firebase Database no está disponible.');
+}
+
+return window.firebase.database();
+}
+
+function showError(message) {
+status.textContent = message;
+status.className = 'ct-status is-error';
+}
+
+function resetButton() {
+btn.disabled = false;
+btn.innerHTML = '<span>Enviar mensaje</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>';
+}
+
+form.addEventListener('submit', async (event) => {
+event.preventDefault();
+
+if (!form.reportValidity()) return;
+
+if (document.getElementById('ct-website').value.trim()) {
+form.reset();
+container.style.display = 'none';
+success.style.display = 'block';
+return;
+}
+
+if (Date.now() - startTime < 2000) {
+showError('Por favor, tómate un momento para completar el formulario.');
+return;
+}
+
+if (btn.disabled) return;
+
+status.textContent = '';
+status.className = 'ct-status';
+btn.disabled = true;
+btn.innerHTML = '<span>Enviando mensaje...</span>';
+
+const data = {
+nombre: document.getElementById('ct-nombre').value.trim(),
+email: document.getElementById('ct-email').value.trim(),
+asunto: document.getElementById('ct-asunto').value.trim(),
+mensaje: document.getElementById('ct-mensaje').value.trim(),
+fecha: new Date().toISOString(),
+estado: 'nuevo'
+};
+
+try {
+const database = await initializeFirebase();
+
+await database.ref('mensajes_contacto').push(data);
+
+form.reset();
+container.style.display = 'none';
+success.style.display = 'block';
+
+} catch (error) {
+console.error('Error al enviar el mensaje:', error);
+showError('No pudimos enviar tu mensaje. Por favor, inténtalo nuevamente o comunícate con nosotros por WhatsApp.');
+resetButton();
+}
+});
+
+newMessageBtn.addEventListener('click', () => {
+success.style.display = 'none';
+container.style.display = 'block';
+status.textContent = '';
+status.className = 'ct-status';
+resetButton();
+form.reset();
+document.getElementById('ct-nombre').focus();
+});
+
+})();
+</script>
+
+</body>
+</html>

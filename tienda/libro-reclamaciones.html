@@ -1,0 +1,917 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <base href="/tienda/">
+
+  <title>Libro de Reclamaciones | SkinBri Shop</title>
+  <meta name="description" content="Presenta tu queja o reclamo en el Libro de Reclamaciones de SkinBri Shop.">
+
+  <link rel="stylesheet" href="tienda.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==================================================
+       LIBRO DE RECLAMACIONES — SKINBRI SHOP
+    ================================================== */
+
+    .claims-page {
+      --claims-pink: #d96b98;
+      --claims-dark: #39252e;
+      --claims-muted: #806c75;
+      --claims-border: #eadde2;
+      --claims-soft: #fcf7f9;
+      color: var(--claims-dark);
+      font-family: 'Inter', sans-serif;
+      padding: 30px 20px 90px;
+    }
+
+    .claims-page * {
+      box-sizing: border-box;
+    }
+
+    .claims-container {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .claims-breadcrumb {
+      margin-bottom: 38px;
+      color: var(--claims-muted);
+      font-size: 14px;
+    }
+
+    .claims-breadcrumb a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .claims-breadcrumb a:hover {
+      color: var(--claims-pink);
+    }
+
+    .claims-heading {
+      margin-bottom: 32px;
+    }
+
+    .claims-eyebrow {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--claims-pink);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    .claims-heading h1 {
+      margin: 0 0 14px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 6vw, 56px);
+      font-weight: 600;
+      line-height: 1.05;
+    }
+
+    .claims-heading p {
+      max-width: 720px;
+      margin: 0;
+      color: var(--claims-muted);
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    /* AVISO */
+
+    .claims-notice {
+      display: flex;
+      gap: 17px;
+      align-items: flex-start;
+      margin-bottom: 30px;
+      padding: 22px;
+      border: 1px solid var(--claims-border);
+      border-radius: 15px;
+      background: var(--claims-soft);
+    }
+
+    .claims-notice-icon {
+      display: flex;
+      flex: 0 0 42px;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #f5e4eb;
+      color: var(--claims-pink);
+      font-size: 21px;
+    }
+
+    .claims-notice h2 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .claims-notice p {
+      margin: 0;
+      color: var(--claims-muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* DATOS DEL PROVEEDOR */
+
+    .claims-provider {
+      margin-bottom: 30px;
+      padding: 25px;
+      border: 1px solid var(--claims-border);
+      border-radius: 15px;
+    }
+
+    .claims-provider h2 {
+      margin: 0 0 18px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27px;
+      font-weight: 600;
+    }
+
+    .claims-provider-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px 25px;
+    }
+
+    .claims-provider-item span {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--claims-muted);
+      font-size: 12px;
+    }
+
+    .claims-provider-item strong {
+      display: block;
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    /* FORMULARIO */
+
+    .claims-form {
+      padding: 32px;
+      border: 1px solid var(--claims-border);
+      border-radius: 17px;
+      background: #fff;
+    }
+
+    .claims-section {
+      padding-bottom: 30px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid var(--claims-border);
+    }
+
+    .claims-section:last-of-type {
+      padding-bottom: 0;
+      margin-bottom: 25px;
+      border-bottom: 0;
+    }
+
+    .claims-section-title {
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      margin-bottom: 23px;
+    }
+
+    .claims-section-number {
+      display: flex;
+      flex: 0 0 35px;
+      width: 35px;
+      height: 35px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #f8eaf0;
+      color: var(--claims-pink);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .claims-section-title h2 {
+      margin: 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27px;
+      font-weight: 600;
+    }
+
+    .claims-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 19px 20px;
+    }
+
+    .claims-field {
+      min-width: 0;
+    }
+
+    .claims-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .claims-field label,
+    .claims-field legend {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--claims-dark);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .claims-field input,
+    .claims-field select,
+    .claims-field textarea {
+      display: block;
+      width: 100%;
+      min-height: 49px;
+      padding: 13px 15px;
+      border: 1px solid var(--claims-border);
+      border-radius: 10px;
+      outline: none;
+      background: #fff;
+      color: var(--claims-dark);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .claims-field textarea {
+      min-height: 125px;
+      resize: vertical;
+      line-height: 1.7;
+    }
+
+    .claims-field input:focus,
+    .claims-field select:focus,
+    .claims-field textarea:focus {
+      border-color: var(--claims-pink);
+      box-shadow: 0 0 0 3px rgba(217, 107, 152, .10);
+    }
+
+    .claims-field input::placeholder,
+    .claims-field textarea::placeholder {
+      color: #b5a3ab;
+    }
+
+    .claims-field small {
+      display: block;
+      margin-top: 7px;
+      color: var(--claims-muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .claims-field fieldset {
+      padding: 0;
+      margin: 0;
+      border: 0;
+    }
+
+    .claims-radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .claims-radio {
+      display: flex;
+      min-height: 47px;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 15px;
+      border: 1px solid var(--claims-border);
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .claims-radio input {
+      width: 16px;
+      min-height: auto;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--claims-pink);
+    }
+
+    .claims-consent {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      margin: 22px 0;
+      color: var(--claims-muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .claims-consent input {
+      flex: 0 0 17px;
+      width: 17px;
+      height: 17px;
+      margin-top: 3px;
+      accent-color: var(--claims-pink);
+    }
+
+    .claims-consent a {
+      color: var(--claims-pink);
+      text-decoration: underline;
+    }
+
+    .claims-submit {
+      display: block;
+      width: 100%;
+      min-height: 54px;
+      padding: 15px 22px;
+      border: 0;
+      border-radius: 30px;
+      background: var(--claims-pink);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .claims-submit:hover {
+      background: #c95786;
+      transform: translateY(-1px);
+    }
+
+    .claims-submit:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .claims-form-note {
+      margin: 15px 0 0;
+      color: var(--claims-muted);
+      font-size: 12px;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .claims-result {
+      display: none;
+      margin-top: 22px;
+      padding: 17px;
+      border: 1px solid #e8c7d5;
+      border-radius: 10px;
+      background: #fcf4f7;
+      color: var(--claims-dark);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .claims-result.show {
+      display: block;
+    }
+
+    /* INFORMACIÓN FINAL */
+
+    .claims-information {
+      margin-top: 30px;
+      padding: 25px;
+      border-radius: 15px;
+      background: var(--claims-soft);
+    }
+
+    .claims-information h2 {
+      margin: 0 0 12px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+    }
+
+    .claims-information p {
+      margin: 0 0 12px;
+      color: var(--claims-muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .claims-information p:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 650px) {
+      .claims-page {
+        padding: 22px 15px 60px;
+      }
+
+      .claims-breadcrumb {
+        margin-bottom: 27px;
+      }
+
+      .claims-heading {
+        margin-bottom: 25px;
+      }
+
+      .claims-notice {
+        padding: 17px;
+      }
+
+      .claims-provider {
+        padding: 20px;
+      }
+
+      .claims-provider-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .claims-form {
+        padding: 21px 17px;
+      }
+
+      .claims-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+      }
+
+      .claims-field.full {
+        grid-column: auto;
+      }
+
+      .claims-section-title h2 {
+        font-size: 24px;
+      }
+
+      .claims-radio-group {
+        flex-direction: column;
+      }
+
+      .claims-radio {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER COMPARTIDO -->
+  <div id="site-header"></div>
+
+  <main class="claims-page">
+    <div class="claims-container">
+
+      <nav class="claims-breadcrumb" aria-label="Ruta de navegación">
+        <a href="index.html">Inicio</a> /
+        <span>Libro de Reclamaciones</span>
+      </nav>
+
+      <!-- PRESENTACIÓN -->
+      <header class="claims-heading">
+        <span class="claims-eyebrow">Atención al consumidor</span>
+        <h1>Libro de Reclamaciones</h1>
+        <p>
+          En SkinBri Shop valoramos tu opinión. Si has tenido algún inconveniente
+          con nuestros productos o servicios, puedes registrar aquí tu queja
+          o reclamo.
+        </p>
+      </header>
+
+      <!-- AVISO DEL LIBRO -->
+      <section class="claims-notice" aria-label="Aviso del Libro de Reclamaciones">
+        <div class="claims-notice-icon" aria-hidden="true">♡</div>
+        <div>
+          <h2>HOJA DE RECLAMACIÓN</h2>
+          <p>
+            Conforme a la normativa de protección al consumidor, ponemos a tu
+            disposición este Libro de Reclamaciones. Tu solicitud será atendida
+            en un plazo máximo de 15 días hábiles no prorrogables.
+          </p>
+        </div>
+      </section>
+
+      <!-- IDENTIFICACIÓN DEL PROVEEDOR -->
+      <section class="claims-provider">
+        <h2>Identificación del proveedor</h2>
+
+        <div class="claims-provider-grid">
+          <div class="claims-provider-item">
+            <span>Razón social</span>
+            <strong>COMPLETAR RAZÓN SOCIAL</strong>
+          </div>
+
+          <div class="claims-provider-item">
+            <span>Nombre comercial</span>
+            <strong>SkinBri Shop</strong>
+          </div>
+
+          <div class="claims-provider-item">
+            <span>RUC</span>
+            <strong>COMPLETAR RUC</strong>
+          </div>
+
+          <div class="claims-provider-item">
+            <span>Domicilio fiscal</span>
+            <strong>COMPLETAR DIRECCIÓN</strong>
+          </div>
+
+          <div class="claims-provider-item">
+            <span>Correo de contacto</span>
+            <strong>hola@skinbrishop.com</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORMULARIO -->
+      <form class="claims-form" id="claimsForm">
+
+        <!-- 1. DATOS DEL CONSUMIDOR -->
+        <section class="claims-section">
+          <div class="claims-section-title">
+            <span class="claims-section-number">01</span>
+            <h2>Identificación del consumidor</h2>
+          </div>
+
+          <div class="claims-grid">
+
+            <div class="claims-field full">
+              <label for="consumerName">Nombres y apellidos *</label>
+              <input
+                type="text"
+                id="consumerName"
+                name="consumerName"
+                placeholder="Escribe tus nombres y apellidos"
+                autocomplete="name"
+                maxlength="150"
+                required
+              >
+            </div>
+
+            <div class="claims-field">
+              <label for="consumerDocument">Tipo de documento *</label>
+              <select id="consumerDocument" name="consumerDocument" required>
+                <option value="">Seleccionar</option>
+                <option value="DNI">DNI</option>
+                <option value="Carné de extranjería">Carné de extranjería</option>
+                <option value="Pasaporte">Pasaporte</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+
+            <div class="claims-field">
+              <label for="consumerNumber">Número de documento *</label>
+              <input
+                type="text"
+                id="consumerNumber"
+                name="consumerNumber"
+                placeholder="Número de documento"
+                maxlength="20"
+                required
+              >
+            </div>
+
+            <div class="claims-field">
+              <label for="consumerPhone">Teléfono *</label>
+              <input
+                type="tel"
+                id="consumerPhone"
+                name="consumerPhone"
+                placeholder="Tu número de contacto"
+                autocomplete="tel"
+                maxlength="20"
+                required
+              >
+            </div>
+
+            <div class="claims-field">
+              <label for="consumerEmail">Correo electrónico *</label>
+              <input
+                type="email"
+                id="consumerEmail"
+                name="consumerEmail"
+                placeholder="tucorreo@ejemplo.com"
+                autocomplete="email"
+                maxlength="150"
+                required
+              >
+            </div>
+
+            <div class="claims-field full">
+              <label for="consumerAddress">Domicilio *</label>
+              <input
+                type="text"
+                id="consumerAddress"
+                name="consumerAddress"
+                placeholder="Dirección, distrito, provincia y departamento"
+                autocomplete="street-address"
+                maxlength="250"
+                required
+              >
+            </div>
+
+            <div class="claims-field full">
+              <label for="isMinor">¿El consumidor es menor de edad? *</label>
+              <select id="isMinor" name="isMinor" required>
+                <option value="No">No</option>
+                <option value="Sí">Sí</option>
+              </select>
+            </div>
+
+            <div class="claims-field full" id="guardianField" hidden>
+              <label for="guardianName">Nombre del padre, madre o representante *</label>
+              <input
+                type="text"
+                id="guardianName"
+                name="guardianName"
+                placeholder="Nombres y apellidos del representante"
+                maxlength="150"
+              >
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 2. PRODUCTO O SERVICIO -->
+        <section class="claims-section">
+          <div class="claims-section-title">
+            <span class="claims-section-number">02</span>
+            <h2>Identificación del producto o servicio</h2>
+          </div>
+
+          <div class="claims-grid">
+
+            <div class="claims-field">
+              <label for="purchaseDate">Fecha de compra *</label>
+              <input
+                type="date"
+                id="purchaseDate"
+                name="purchaseDate"
+                required
+              >
+            </div>
+
+            <div class="claims-field">
+              <label for="orderNumber">Número de pedido</label>
+              <input
+                type="text"
+                id="orderNumber"
+                name="orderNumber"
+                placeholder="Ej. SB-000123"
+                maxlength="50"
+              >
+            </div>
+
+            <div class="claims-field full">
+              <label for="productDescription">Descripción del producto o servicio *</label>
+              <textarea
+                id="productDescription"
+                name="productDescription"
+                placeholder="Indica el nombre del producto, marca, presentación u otro dato que permita identificarlo."
+                maxlength="1500"
+                required
+              ></textarea>
+            </div>
+
+            <div class="claims-field">
+              <label for="amount">Monto reclamado (S/) *</label>
+              <input
+                type="number"
+                id="amount"
+                name="amount"
+                min="0"
+                step="0.01"
+                placeholder="0.00"
+                required
+              >
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 3. DETALLE -->
+        <section class="claims-section">
+          <div class="claims-section-title">
+            <span class="claims-section-number">03</span>
+            <h2>Detalle de la reclamación</h2>
+          </div>
+
+          <div class="claims-grid">
+
+            <div class="claims-field full">
+              <fieldset>
+                <legend>Tipo de solicitud *</legend>
+
+                <div class="claims-radio-group">
+                  <label class="claims-radio">
+                    <input
+                      type="radio"
+                      name="claimType"
+                      value="Reclamo"
+                      required
+                    >
+                    Reclamo
+                  </label>
+
+                  <label class="claims-radio">
+                    <input
+                      type="radio"
+                      name="claimType"
+                      value="Queja"
+                      required
+                    >
+                    Queja
+                  </label>
+                </div>
+
+                <small>
+                  Reclamo: disconformidad relacionada con un producto o servicio.
+                  Queja: malestar relacionado con la atención al público.
+                </small>
+              </fieldset>
+            </div>
+
+            <div class="claims-field full">
+              <label for="claimDetail">Detalle de la queja o reclamo *</label>
+              <textarea
+                id="claimDetail"
+                name="claimDetail"
+                placeholder="Describe lo ocurrido, indicando los hechos y las circunstancias de tu solicitud."
+                maxlength="3000"
+                required
+              ></textarea>
+              <small>Máximo 3000 caracteres.</small>
+            </div>
+
+            <div class="claims-field full">
+              <label for="claimRequest">Pedido concreto del consumidor *</label>
+              <textarea
+                id="claimRequest"
+                name="claimRequest"
+                placeholder="Indica qué solución solicitas."
+                maxlength="2000"
+                required
+              ></textarea>
+              <small>
+                Por ejemplo: devolución, cambio del producto, entrega pendiente
+                u otra solución que corresponda.
+              </small>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 4. CONFIRMACIÓN -->
+        <section class="claims-section">
+          <div class="claims-section-title">
+            <span class="claims-section-number">04</span>
+            <h2>Confirmación y envío</h2>
+          </div>
+
+          <div class="claims-field">
+            <label for="responseMethod">¿Cómo deseas recibir la respuesta? *</label>
+            <select id="responseMethod" name="responseMethod" required>
+              <option value="Correo electrónico">Correo electrónico</option>
+              <option value="Domicilio">Domicilio</option>
+            </select>
+          </div>
+
+          <label class="claims-consent">
+            <input
+              type="checkbox"
+              id="dataConsent"
+              name="dataConsent"
+              required
+            >
+            <span>
+              Declaro que la información proporcionada es verdadera y autorizo
+              el tratamiento de mis datos personales para la gestión y atención
+              de esta queja o reclamo, conforme a la
+              <a href="politicas.html" target="_blank" rel="noopener">
+                Política de Privacidad
+              </a>.
+            </span>
+          </label>
+
+          <button type="submit" class="claims-submit" id="claimsSubmit">
+            Enviar hoja de reclamación
+          </button>
+
+          <p class="claims-form-note">
+            Los campos marcados con * son obligatorios.
+          </p>
+
+          <div
+            class="claims-result"
+            id="claimsResult"
+            role="status"
+            aria-live="polite"
+          ></div>
+        </section>
+
+      </form>
+
+      <!-- INFORMACIÓN LEGAL -->
+      <section class="claims-information">
+        <h2>Información importante</h2>
+
+        <p>
+          El proveedor tiene la obligación de responder las quejas y reclamos
+          en un plazo no mayor de 15 días hábiles improrrogables, mediante
+          comunicación escrita.
+        </p>
+
+        <p>
+          La presentación de una queja o reclamo no impide que puedas acudir
+          a otras vías de solución de controversias o ejercer los derechos
+          que te reconoce la normativa de protección al consumidor.
+        </p>
+
+        <p>
+          Si necesitas orientación adicional, puedes consultar la información
+          oficial de
+          <a href="https://www.gob.pe/indecopi" target="_blank" rel="noopener">
+            INDECOPI
+          </a>.
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER COMPARTIDO -->
+  <div id="site-footer"></div>
+
+  <script src="js/header.js"></script>
+  <script src="js/footer.js"></script>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const form = document.getElementById('claimsForm');
+      const minorSelect = document.getElementById('isMinor');
+      const guardianField = document.getElementById('guardianField');
+      const guardianInput = document.getElementById('guardianName');
+      const result = document.getElementById('claimsResult');
+      const purchaseDate = document.getElementById('purchaseDate');
+
+      // La fecha de compra no puede ser posterior al día actual.
+      const today = new Date();
+      const localToday = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+      ).toISOString().split('T')[0];
+
+      purchaseDate.max = localToday;
+
+      // Mostrar datos del representante cuando corresponda.
+      minorSelect.addEventListener('change', () => {
+        const isMinor = minorSelect.value === 'Sí';
+
+        guardianField.hidden = !isMinor;
+        guardianInput.required = isMinor;
+
+        if (!isMinor) {
+          guardianInput.value = '';
+        }
+      });
+
+      // Validación de formulario.
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        if (!form.reportValidity()) {
+          return;
+        }
+
+        /*
+          IMPORTANTE:
+          Este formulario todavía no está conectado a un backend.
+          No se guardan ni envían datos personales.
+          No se genera un número de reclamación ficticio.
+        */
+
+        result.classList.add('show');
+        result.textContent =
+          'El formulario está diseñado, pero todavía no está conectado al sistema de registro de reclamaciones. Tu información NO ha sido enviada ni registrada. Para habilitar el envío real debemos conectar un backend que almacene el registro, genere su numeración correlativa y permita enviar una copia al correo del consumidor.';
+        
+        result.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center'
+        });
+      });
+
+    })();
+  </script>
+
+</body>
+</html>

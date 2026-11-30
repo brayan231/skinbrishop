@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Seguimiento de pedido | SkinBri Shop</title>
+    <meta name="description" content="Consulta el estado de tu pedido en SkinBri Shop mediante tu código de seguimiento.">
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#fde8ef">
+
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="tienda.css">
+
+
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <div id="site-header"></div>
+
+    <main class="tracking" id="contenido">
+
+        <div class="tr-container">
+
+            <!-- PRESENTACIÓN -->
+            <header class="tr-heading">
+                <span class="tr-eyebrow">SkinBri Shop · Atención a tu pedido</span>
+                <h1>¿Dónde está mi pedido?</h1>
+                <p>
+                    Queremos que disfrutes tu compra desde el primer momento.
+                    Ingresa tu código de seguimiento y descubre en qué etapa se encuentra tu pedido.
+                </p>
+            </header>
+
+            <!-- BUSCADOR -->
+            <section class="tr-search-card">
+                <form id="tr-form">
+
+                    <label for="tr-code-input">
+                        Ingresa tu código de seguimiento
+                    </label>
+
+                    <div class="tr-search-row">
+                        <input
+                            type="text"
+                            id="tr-code-input"
+                            name="codigo"
+                            placeholder="Ej. SB-2026-001"
+                            autocomplete="off"
+                            maxlength="40"
+                            required
+                        >
+
+                        <button type="submit" id="tr-search-btn">
+                            Consultar pedido
+                        </button>
+                    </div>
+
+                    <span class="tr-search-help">
+                        Encontrarás tu código en el mensaje de confirmación de tu compra.
+                    </span>
+
+                </form>
+            </section>
+
+            <!-- MENSAJES -->
+            <div
+                class="tr-message"
+                id="tr-message"
+                role="alert"
+                aria-live="polite">
+            </div>
+
+            <!-- RESULTADO -->
+            <section class="tr-result" id="tr-result" aria-live="polite">
+
+                <!-- CABECERA DEL PEDIDO -->
+                <div class="tr-result-header">
+
+                    <div class="tr-order-label">
+                        Código de seguimiento
+                    </div>
+
+                    <div class="tr-order-code" id="tr-order-code">
+                        —
+                    </div>
+
+                </div>
+
+                <!-- ESTADO -->
+                <div class="tr-status-area">
+
+                    <div class="tr-status-label">
+                        Estado actual de tu pedido
+                    </div>
+
+                    <div class="tr-status" id="tr-status">
+                        <span class="tr-status-dot"></span>
+                        <span id="tr-status-text">En proceso</span>
+                    </div>
+
+                </div>
+
+                <!-- PROGRESO -->
+                <div class="tr-progress-section">
+
+                    <h2 class="tr-progress-title">
+                        El camino de tu pedido
+                    </h2>
+
+                    <div class="tr-progress" id="tr-progress">
+
+                        <div
+                            class="tr-progress-fill"
+                            id="tr-progress-fill">
+                        </div>
+
+                        <div class="tr-step" data-step="0">
+                            <div class="tr-step-circle">1</div>
+                            <span class="tr-step-name">Recibido</span>
+                        </div>
+
+                        <div class="tr-step" data-step="1">
+                            <div class="tr-step-circle">2</div>
+                            <span class="tr-step-name">Confirmado</span>
+                        </div>
+
+                        <div class="tr-step" data-step="2">
+                            <div class="tr-step-circle">3</div>
+                            <span class="tr-step-name">Preparando</span>
+                        </div>
+
+                        <div class="tr-step" data-step="3">
+                            <div class="tr-step-circle">4</div>
+                            <span class="tr-step-name">En camino</span>
+                        </div>
+
+                        <div class="tr-step" data-step="4">
+                            <div class="tr-step-circle">5</div>
+                            <span class="tr-step-name">Entregado</span>
+                        </div>
+
+                    </div>
+
+                    <div class="tr-cancelled" id="tr-cancelled">
+                        Tu pedido figura como cancelado.
+                        Si necesitas más información, comunícate con nuestro equipo.
+                    </div>
+
+                </div>
+
+                <!-- DETALLES -->
+                <div class="tr-info">
+
+                    <h3>Resumen de tu pedido</h3>
+
+                    <div class="tr-info-grid">
+
+                        <div class="tr-info-item">
+                            <span>Código del pedido</span>
+                            <strong id="tr-info-code">—</strong>
+                        </div>
+
+                        <div class="tr-info-item">
+                            <span>Estado</span>
+                            <strong id="tr-info-status">—</strong>
+                        </div>
+
+                        <div class="tr-info-item">
+                            <span>Total de compra</span>
+                            <strong class="tr-total" id="tr-info-total">Por confirmar</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- AYUDA -->
+                <div class="tr-help">
+
+                    <h3>¿Necesitas ayuda?</h3>
+
+                    <p>
+                        Si tienes dudas sobre tu pedido o necesitas información adicional,
+                        estamos aquí para ayudarte.
+                    </p>
+
+                    <a
+                        class="tr-wa"
+                        id="tr-wa"
+                        href="https://wa.me/51942571921"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Escribir por WhatsApp
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- PIE -->
+            <div class="tr-bottom">
+                ¿Todavía no has realizado tu compra?
+                <a href="catalogo.html">Descubre nuestro catálogo</a>.
+                <br>
+                Gracias por confiar en SkinBri Shop.
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <div id="site-footer"></div>
+
+    <!-- ENCABEZADO Y PIE COMPARTIDOS -->
+    <script src="js/header.js" defer></script>
+    <script src="js/footer.js" defer></script>
+
+    <script>
+    (() => {
+        'use strict';
+
+        /* ==========================================
+           CONFIGURACIÓN
+        ========================================== */
+
+        const DB_URL =
+            'https://basededatos-b8f89-default-rtdb.firebaseio.com';
+
+        const WHATSAPP = '51942571921';
+
+        const STATUS = {
+            pending: 'Pendiente de confirmación',
+            confirmed: 'Confirmado',
+            preparing: 'Preparando tu pedido',
+            transit: 'En camino',
+            delivered: 'Entregado',
+            cancelled: 'Cancelado'
+        };
+
+        const STEPS = [
+            'pending',
+            'confirmed',
+            'preparing',
+            'transit',
+            'delivered'
+        ];
+
+        const $ = id => document.getElementById(id);
+
+        const form = $('tr-form');
+        const input = $('tr-code-input');
+        const button = $('tr-search-btn');
+        const result = $('tr-result');
+        const message = $('tr-message');
+
+        /* ==========================================
+           MENSAJES
+        ========================================== */
+
+        function showMessage(text, type) {
+            message.textContent = text;
+            message.className = 'tr-message ' + type;
+        }
+
+        function hideMessage() {
+            message.textContent = '';
+            message.className = 'tr-message';
+        }
+
+        /* ==========================================
+           PROGRESO DEL PEDIDO
+        ========================================== */
+
+        function updateProgress(status) {
+
+            const cancelled = $('tr-cancelled');
+            const fill = $('tr-progress-fill');
+
+            const steps = document.querySelectorAll('.tr-step');
+
+            steps.forEach(step => {
+                step.classList.remove('done', 'active');
+
+                const circle = step.querySelector('.tr-step-circle');
+                circle.textContent = Number(step.dataset.step) + 1;
+            });
+
+            if (status === 'cancelled') {
+                fill.style.width = '0%';
+                cancelled.classList.add('visible');
+                return;
+            }
+
+            cancelled.classList.remove('visible');
+
+            const current = STEPS.indexOf(status);
+
+            if (current < 0) {
+                fill.style.width = '0%';
+                return;
+            }
+
+            steps.forEach((step, index) => {
+
+                const circle = step.querySelector('.tr-step-circle');
+
+                if (index < current) {
+                    step.classList.add('done');
+                    circle.textContent = '✓';
+                }
+
+                if (index === current) {
+                    step.classList.add('active');
+                }
+
+            });
+
+            const percentage = (current / (STEPS.length - 1)) * 100;
+
+            fill.style.width = percentage + '%';
+        }
+
+        /* ==========================================
+           MOSTRAR PEDIDO
+        ========================================== */
+
+        function renderOrder(code, order) {
+
+            const status = STATUS[order.status]
+                ? order.status
+                : 'pending';
+
+            const statusText = STATUS[status];
+
+            $('tr-order-code').textContent = code;
+
+            $('tr-status-text').textContent = statusText;
+
+            $('tr-status').dataset.status = status;
+
+            $('tr-info-code').textContent = code;
+
+            $('tr-info-status').textContent = statusText;
+
+            $('tr-info-total').textContent =
+                'S/ ' + (Number(order.total) || 0)
+                .toLocaleString('es-PE', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+
+            updateProgress(status);
+
+            $('tr-wa').href =
+                'https://wa.me/' + WHATSAPP +
+                '?text=' +
+                encodeURIComponent(
+                    'Hola SkinBri Shop, quisiera consultar sobre mi pedido ' +
+                    code + '.'
+                );
+
+            result.classList.add('visible');
+        }
+
+        /* ==========================================
+           CONSULTAR FIREBASE
+        ========================================== */
+
+        async function searchOrder(code) {
+
+            hideMessage();
+
+            result.classList.remove('visible');
+
+            if (!/^[\w-]{3,40}$/.test(code)) {
+                showMessage(
+                    'Ingresa un código de seguimiento válido.',
+                    'error'
+                );
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = 'Consultando...';
+
+            try {
+
+                const url =
+                    DB_URL +
+                    '/orderTracking/' +
+                    encodeURIComponent(code) +
+                    '.json';
+
+                const response = await fetch(url, {
+                    cache: 'no-store'
+                });
+
+                if (!response.ok) {
+                    throw new Error('No se pudo consultar la base de datos.');
+                }
+
+                const order = await response.json();
+
+                if (!order || typeof order !== 'object') {
+
+                    showMessage(
+                        'No encontramos un pedido con ese código. Revisa que lo hayas escrito correctamente.',
+                        'error'
+                    );
+
+                    return;
+                }
+
+                renderOrder(code, order);
+
+                /* Mantener el código en la dirección */
+                const params = new URLSearchParams();
+                params.set('codigo', code);
+
+                history.replaceState(
+                    null,
+                    '',
+                    location.pathname + '?' + params.toString()
+                );
+
+            } catch (error) {
+
+                console.error('Error de seguimiento:', error);
+
+                showMessage(
+                    'No pudimos consultar tu pedido en este momento. Comprueba tu conexión e inténtalo nuevamente.',
+                    'error'
+                );
+
+            } finally {
+
+                button.disabled = false;
+                button.textContent = 'Consultar pedido';
+
+            }
+        }
+
+        /* ==========================================
+           FORMULARIO
+        ========================================== */
+
+        form.addEventListener('submit', event => {
+
+            event.preventDefault();
+
+            const code = input.value.trim();
+
+            searchOrder(code);
+
+        });
+
+        /* ==========================================
+           CONSULTA AUTOMÁTICA POR URL
+        ========================================== */
+
+        const initialCode =
+            new URLSearchParams(location.search).get('codigo');
+
+        if (initialCode) {
+
+            input.value = initialCode;
+
+            if (/^[\w-]{3,40}$/.test(initialCode)) {
+                searchOrder(initialCode);
+            }
+
+        }
+
+    })();
+    </script>
+
+</body>
+</html>
