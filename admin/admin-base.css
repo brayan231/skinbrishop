@@ -1,0 +1,43 @@
+/* Estilos que antes estaban dentro de index.html */
+
+/* ===== MEJORAS VSB ===== */
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.brand-icon{background:#fff;padding:4px}
+.brand-icon img{width:100%;height:100%;object-fit:contain}
+.theme-toggle{width:40px;height:40px;border-radius:50%;background:var(--gray-100);color:var(--gray-800);font-size:16px;margin-right:6px;transition:transform .25s}
+.theme-toggle:hover{transform:rotate(-15deg) scale(1.08)}
+.offline-banner{position:sticky;top:0;z-index:10000;padding:10px 16px;text-align:center;background:var(--danger);color:#fff;font-size:14px;font-weight:600}
+.offline-banner[hidden]{display:none}
+.stats-grid .stat-card{animation:vsbIn .5s ease both;animation-delay:calc(var(--i,0)*70ms)}
+.stat-card{transition:transform .25s,box-shadow .25s}
+.stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.section:not(.hidden){animation:vsbSec .3s ease}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:var(--gray-50)}
+@keyframes vsbIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes vsbSec{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* Modo oscuro */
+:root[data-theme="dark"]{color-scheme:dark;
+--white:#1e2430;--gray-50:#232a38;--gray-100:#2a3242;--gray-200:#343d50;--gray-300:#434e64;--gray-400:#6b778d;--gray-500:#8b96aa;--gray-600:#a5aebe;--gray-700:#c1c8d4;--gray-800:#dfe3ea;--gray-900:#f1f3f6;
+--border:#343d50;--border-light:#2a3242;
+--primary-light:#1d3a52;--success-light:#1b3a2a;--warning-light:#44381a;--danger-light:#4a2428;--info-light:#173a42;--secondary-light:#35283f;--accent-light:#43301b}
+:root[data-theme="dark"] body{background:#151a24;color:var(--gray-800)}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{background:var(--gray-50);color:var(--gray-900);border-color:var(--border)}
+.vsb-tabbar{display:none}
+@media (max-width:768px){
+body{padding-bottom:68px}
+.vsb-tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:900;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:var(--white);border-top:1px solid var(--border);box-shadow:0 -4px 16px rgba(60,64,67,.12)}
+.vsb-tab{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;background:none;border:0;color:var(--gray-600);font-size:11px;font-weight:500;cursor:pointer}
+.vsb-tab i{font-size:18px}.vsb-tab.on{color:var(--primary);font-weight:700}
+.vsb-tab em{position:absolute;top:2px;right:24%;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--danger);color:#fff;font-size:10px;font-style:normal;line-height:16px;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.vsb-login{position:fixed;inset:0;z-index:20000;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(180deg,#2c3e50 0%,#34495e 100%)}
+.vsb-login[hidden]{display:none}
+.vsb-login-card{width:100%;max-width:370px;display:flex;flex-direction:column;gap:12px;padding:32px 28px;border-radius:20px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center}
+.vsb-login-card img{margin:0 auto}.vsb-login-card h2{font-size:1.5rem;color:#202124}.vsb-login-card p{color:#5f6368;margin-bottom:4px}
+.vsb-login-card input{padding:13px 14px;border:1px solid #dadce0;border-radius:10px;font-size:16px}
+.vsb-login-card input:focus{outline:none;border-color:#3498db;box-shadow:0 0 0 3px #e3f2fd}
+.vsb-forgot{background:none;border:0;color:#3498db;font-size:13px;cursor:pointer}
+.vsb-login-card small{min-height:18px;color:#c0392b}.vsb-login-card small.ok{color:#27ae60}

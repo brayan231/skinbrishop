@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script src="admin-tema.js"></script>
+    <meta name="theme-color" content="#fff7f9">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkinBri Shop · Panel de ventas</title>
+    <link rel="icon" href="image.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="admin-base.css?v=1">
+    <link rel="stylesheet" href="admin-extras.css?v=1">
+    <link rel="stylesheet" href="admin-theme.css?v=1">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>    
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+</head>
+<body>
+    <div class="offline-banner" id="offlineBanner" role="status" hidden>Sin conexión. Los cambios se guardarán cuando vuelva el internet.</div>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <img class="brand-logo" src="logo.png" alt="SkinBri Shop">
+                    <span class="brand-sub">Panel de ventas</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-item">
+                    <a href="#" class="nav-link active" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-section="products">
+                        <i class="fas fa-boxes"></i>
+                        <span>Productos</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-section="categories">
+                        <i class="fas fa-tags"></i>
+                        <span>Categorías</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-section="inventory">
+                        <i class="fas fa-warehouse"></i>
+                        <span>Inventario</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-section="sales">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Ventas</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-section="pending-sales">
+                        <i class="fas fa-clock"></i>
+                        <span>Ventas Pendientes</span>
+                        <span class="pending-badge" id="pending-sales-badge">0</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-section="shipping">
+                        <i class="fas fa-shipping-fast"></i>
+                        <span>Control de Envíos</span>
+                        <span class="shipping-badge" id="shipping-badge">0</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-section="clients">
+                        <i class="fas fa-users"></i>
+                        <span>Clientes</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="#" class="nav-link" data-section="reports">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Reportes</span>
+                    </a>
+                </div>
+
+                <!-- BRI BEAUTY ASSISTANT -->
+                                <div class="nav-item">
+                    <a href="./bri-assistant/index.html" class="nav-link bri-admin-link">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                        <span>Bri Beauty AI</span>
+                        <span class="bri-menu-badge">AI</span>
+                    </a>
+                </div>
+
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="top-bar">
+                <div class="header-left">
+                    <!-- Botón Hamburguesa -->
+                    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <div class="page-title">
+                        <h1>Dashboard</h1>
+                    </div>
+                </div>
+                
+                <div class="user-info">
+                    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema"><i class="fas fa-moon"></i></button>
+                    <button class="theme-toggle" id="logoutBtn" type="button" aria-label="Cerrar sesión" title="Cerrar sesión"><i class="fas fa-right-from-bracket"></i></button>
+                    <div class="user-avatar">A</div>
+                    <span>Administrador</span>
+                </div>
+            </div>
+
+            <!-- Overlay para móvil -->
+            <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+            <div class="content-container">
+                <!-- Dashboard Section -->
+                <!-- Dashboard Section -->
+<div id="dashboard-section" class="section">
+    <!-- DASHBOARD: cabecera + fichas (se conservan todos los id que usa script.js) -->
+    <section class="dash-hero">
+        <div class="dh-top">
+            <div><p class="dh-eyebrow" id="dashDate"></p><h2 id="dashGreeting">Hola</h2></div>
+            <div class="dh-actions">
+                <button type="button" class="dh-btn pri" data-go="sales"><i class="fas fa-plus"></i> Nueva venta</button>
+                <button type="button" class="dh-btn" data-go="pending-sales">Pendientes</button>
+                <button type="button" class="dh-btn" data-go="shipping">Envíos</button>
+            </div>
+        </div>
+        <div class="dh-body">
+            <div class="dh-main"><span>Ingresos del mes</span><h3 id="monthly-revenue">S/ 0.00</h3></div>
+            <div class="dh-mini"><div><b id="today-sales">0</b><span>Ventas del día</span></div><div><b id="average-ticket">S/ 0.00</b><span>Ticket promedio</span></div><div><b id="conversion-rate">0%</b><span>Conversión</span></div></div>
+        </div>
+    </section>
+    <div class="stats-grid dash-tiles">
+        <div class="tile sage"><span class="tile-ic"><i class="fas fa-shopping-bag"></i></span><div><h3 id="total-sales">0</h3><p>Ventas totales</p></div></div>
+        <div class="tile sand"><span class="tile-ic"><i class="fas fa-boxes"></i></span><div><h3 id="total-products">0</h3><p>Productos</p></div></div>
+        <div class="tile sky"><span class="tile-ic"><i class="fas fa-users"></i></span><div><h3 id="total-clients">0</h3><p>Clientes</p></div></div>
+        <div class="tile lilac"><span class="tile-ic"><i class="fas fa-shipping-fast"></i></span><div><h3 id="total-shipping">0</h3><p>Envíos</p></div></div>
+        <div class="tile blush"><span class="tile-ic"><i class="fas fa-clock"></i></span><div><h3 id="pending-shipping">0</h3><p>Envíos pendientes</p></div></div>
+        <div class="tile coral"><span class="tile-ic"><i class="fas fa-exclamation-triangle"></i></span><div><h3 id="low-stock-products">0</h3><p>Stock bajo</p></div></div>
+    </div>
+    <!-- GRÁFICOS DE RENDIMIENTO -->
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-chart-bar"></i> Rendimiento de Ventas</h3>
+        </div>
+        <div class="card-body">
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h4>Ventas Mensuales</h4>
+                    <canvas id="monthly-sales-chart" width="400" height="200"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h4>Productos Más Vendidos</h4>
+                    <canvas id="top-products-chart" width="400" height="200"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h4>Métodos de Pago</h4>
+                    <canvas id="payment-methods-chart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ventas Pendientes -->
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-clock"></i> Ventas Pendientes de Pago</h3>
+        </div>
+        <div class="card-body">
+            <div id="pending-sales-list">
+                <!-- Las ventas pendientes se cargarán aquí dinámicamente -->
+                <div class="empty-state">
+                    <i class="fas fa-clock"></i>
+                    <p>Cargando ventas pendientes...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alertas de Stock -->
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-exclamation-triangle"></i> Alertas de Stock</h3>
+        </div>
+        <div class="card-body">
+            <!-- NUEVO: Contenedor para alertas de stock -->
+            <div class="alert alert-warning" id="low-stock-alert-container">
+                <i class="fas fa-exclamation-circle"></i>
+                <strong>Productos con stock bajo: <span id="low-stock-alert">0</span></strong>
+            </div>
+            <div id="critical-alerts-container">
+                <!-- Alertas críticas se agregarán aquí -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Ventas Recientes -->
+<div class="card">
+    <div class="card-header">
+        <h3><i class="fas fa-history"></i> Ventas Recientes</h3>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="recent-sales-visual">
+                <thead>
+                    <tr>
+                        <th style="width: 8%;">ID</th>
+                        <th style="width: 25%;">Producto</th>
+                        <th style="width: 20%;">Cliente</th>
+                        <th style="width: 10%;">Cantidad</th>
+                        <th style="width: 10%;">Fecha</th>
+                        <th style="width: 15%;">Total</th>
+                        <th style="width: 12%;">Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="recent-sales-body">
+                    <tr>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+    
+    <!-- Historial de Ventas -->
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-history"></i> Historial de Ventas</h3>
+            <button class="btn btn-danger btn-sm" onclick="clearAllSalesHistory()">
+                <i class="fas fa-trash-alt"></i> Limpiar Historial
+            </button>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Fecha</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sales-history-body">
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                <i class="fas fa-receipt"></i>
+                                <p>Cargando historial...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+                <!-- Products Section -->
+                <div id="products-section" class="section hidden">
+                    <div class="section-header">
+                        <h2><i class="fas fa-boxes"></i> Gestión de Productos</h2>
+                        <button class="btn btn-primary" id="add-product-btn">
+                            <i class="fas fa-plus"></i> Agregar Producto
+                        </button>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-boxes"></i> Lista de Productos</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Foto</th>
+                                            <th>ID</th>
+                                            <th>Nombre</th>
+                                            <th>Categoría</th>
+                                            <th>Precio</th>
+                                            <th>Stock</th>
+                                            <th>Estado</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="products-table-body">
+                                        <tr>
+                                            <td colspan="8" class="empty-state">
+                                                <i class="fas fa-box-open"></i>
+                                                <p>Cargando productos...</p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categories Section -->
+                <div id="categories-section" class="section hidden">
+                    <div class="section-header">
+                        <h2><i class="fas fa-tags"></i> Gestión de Categorías</h2>
+                        <button class="btn btn-primary" id="add-category-btn" onclick="showCategoryForm()">
+                            <i class="fas fa-plus"></i> Agregar Categoría
+                        </button>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-tags"></i> Lista de Categorías</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 10%;">ID</th>
+                                            <th style="width: 25%;">Nombre</th>
+                                            <th style="width: 35%;">Descripción</th>
+                                            <th style="width: 15%;">Productos</th>
+                                            <th style="width: 15%;">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="categories-table-body">
+                                        <tr>
+                                            <td colspan="5" class="empty-state">
+                                                <i class="fas fa-tags"></i>
+                                                <p>Cargando categorías...</p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventory Section -->
+                <div id="inventory-section" class="section hidden">
+                    <div class="section-header">
+                        <h2><i class="fas fa-warehouse"></i> Gestión de Inventario</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-warning" onclick="showStockAdjustmentModal()">
+                                <i class="fas fa-exchange-alt"></i> Ajustar Stock
+                            </button>
+                            <button class="btn btn-primary" onclick="showInventoryEntryModal()">
+                                <i class="fas fa-plus-circle"></i> Entrada de Inventario
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Estadísticas de Inventario -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon inventory-icon">
+                                <i class="fas fa-boxes"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-inventory-value">S/ 0.00</h3>
+                                <p>Valor Total Inventario</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon low-stock-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="low-stock-count">0</h3>
+                                <p>Productos Stock Bajo</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon out-of-stock-icon">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="out-of-stock-count">0</h3>
+                                <p>Productos Sin Stock</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon movement-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="monthly-movements">0</h3>
+                                <p>Movimientos del Mes</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alertas de Stock -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Alertas de Stock Crítico</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="critical-stock-alerts">
+                                <!-- Las alertas se cargarán aquí dinámicamente -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gestión de Stock -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-boxes"></i> Control de Stock</h3>
+                            <div class="card-actions">
+                                <input type="text" id="inventory-search" class="form-control search-input" 
+                                       placeholder="🔍 Buscar productos..." oninput="filterInventory()">
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Producto</th>
+                                            <th>Categoría</th>
+                                            <th>Stock Actual</th>
+                                            <th>Stock Mínimo</th>
+                                            <th>Estado</th>
+                                            <th>Valor en Stock</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="inventory-table-body">
+                                        <tr>
+                                            <td colspan="7" class="empty-state">
+                                                <i class="fas fa-boxes"></i>
+                                                <p>Cargando inventario...</p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Movimientos de Inventario -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-exchange-alt"></i> Historial de Movimientos</h3>
+                            <div class="card-actions">
+                                <select id="movement-filter" class="form-control" onchange="filterMovements()">
+                                    <option value="all">Todos los movimientos</option>
+                                    <option value="entry">Entradas</option>
+                                    <option value="sale">Ventas</option>
+                                    <option value="adjustment">Ajustes</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Fecha</th>
+                                            <th>Producto</th>
+                                            <th>Tipo</th>
+                                            <th>Cantidad</th>
+                                            <th>Stock Anterior</th>
+                                            <th>Stock Nuevo</th>
+                                            <th>Motivo</th>
+                                            <th>Usuario</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="movements-table-body">
+                                        <tr>
+                                            <td colspan="8" class="empty-state">
+                                                <i class="fas fa-exchange-alt"></i>
+                                                <p>Cargando movimientos...</p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sales Section -->
+                <div id="sales-section" class="section hidden">
+                    <div class="section-header">
+                        <h2><i class="fas fa-shopping-cart"></i> Gestión de Ventas</h2>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-cash-register"></i> Nueva Venta</h3>
+                            <button class="btn btn-warning btn-sm" id="clear-sale">
+                                <i class="fas fa-broom"></i> Limpiar
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <form id="sale-form">
+                                <div id="sale-client-container">
+    <div class="client-selector-enhanced">
+        <div class="client-selector-header">
+            <div class="client-selector-title">
+                <i class="fas fa-user-circle"></i>
+                <h4>Seleccionar Cliente</h4>
+            </div>
+            <div class="client-selected-indicator" style="display: none;">
+                <i class="fas fa-check-circle"></i>
+                <span>Cliente seleccionado</span>
+            </div>
+        </div>
+        
+        <select id="sale-client" class="form-control" required onchange="handleClientSelect()">
+            <option value="">Seleccione un cliente</option>
+            <!-- Las opciones se llenarán dinámicamente -->
+        </select>
+        
+        <div class="client-quick-actions">
+            <button type="button" class="quick-action-btn" onclick="showClientForm()">
+                <i class="fas fa-plus"></i> Nuevo Cliente
+            </button>
+            <button type="button" class="quick-action-btn" onclick="showAllClients()">
+                <i class="fas fa-list"></i> Ver Todos
+            </button>
+            <button type="button" class="quick-action-btn" onclick="showFrequentClients()">
+                <i class="fas fa-star"></i> Frecuentes
+            </button>
+        </div>
+        
+        <button type="button" class="toggle-client-info" onclick="toggleClientInfo()">
+            <i class="fas fa-chevron-down"></i>
+            <span>Ver información del cliente</span>
+        </button>
+    </div>
+    
+    <div class="client-info-expanded" id="client-info-expanded">
+        <!-- Aquí se mostrará la información detallada del cliente -->
+    </div>
+</div>
+                            </form>
+
+                            <!-- Selector Visual de Productos -->
+                            <div class="product-selector-section">
+                                <h4><i class="fas fa-boxes"></i> Seleccionar Productos</h4>
+                                <div class="product-search">
+                                    <input type="text" id="product-search-input" class="form-control" 
+                                           placeholder="🔍 Buscar productos..." oninput="filterProducts()">
+                                </div>
+                                <div class="products-grid" id="products-grid">
+                                    <div class="empty-state">
+                                        <i class="fas fa-box-open"></i>
+                                        <p>Cargando productos...</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Controles de Cantidad -->
+                            <div class="quantity-controls hidden" id="quantity-controls">
+                                <div class="selected-product-info" id="selected-product-info">
+                                    <div class="product-image-small">
+                                        <i class="fas fa-box"></i>
+                                    </div>
+                                    <div class="product-details">
+                                        <h5 id="selected-product-name"></h5>
+                                        <p class="product-price" id="selected-product-price"></p>
+                                        <p class="stock-info" id="selected-product-stock"></p>
+                                    </div>
+                                </div>
+                                <div class="quantity-input-group">
+                                    <label class="form-label">Cantidad:</label>
+                                    <div class="quantity-stepper">
+                                        <button type="button" class="quantity-btn" onclick="adjustQuantity(-1)">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <input type="number" id="visual-sale-quantity" class="form-control" min="1" value="1">
+                                        <button type="button" class="quantity-btn" onclick="adjustQuantity(1)">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" id="add-selected-product">
+                                        <i class="fas fa-cart-plus"></i> Agregar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Sección de Descuentos -->
+                            <div class="discount-section">
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        <input type="checkbox" id="apply-discount-checkbox" onchange="toggleDiscountSection()">
+                                        Aplicar descuento especial
+                                    </label>
+                                </div>
+
+                                <div id="discount-controls" class="hidden">
+                                    <div class="discount-inputs">
+                                        <div class="form-group">
+                                            <label class="form-label">Motivo del descuento</label>
+                                            <select id="discount-reason" class="form-control discount-reason-select" onchange="handleDiscountReasonChange()">
+                                                <!-- Los motivos se cargarán dinámicamente -->
+                                            </select>
+                                        </div>
+                                        
+                                        <div id="custom-reason-container" class="custom-reason-container hidden">
+                                            <div class="form-group">
+                                                <label class="form-label">Motivo personalizado</label>
+                                                <input type="text" id="custom-discount-reason" class="form-control" 
+                                                    placeholder="Escriba el motivo del descuento...">
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label class="form-label">Tipo de descuento</label>
+                                                <select id="discount-type" class="form-control" onchange="updateDiscountCalculation()">
+                                                    <option value="percentage">Porcentaje (%)</option>
+                                                    <option value="fixed">Monto Fijo (S/)</option>
+                                                </select>
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label class="form-label" id="discount-amount-label">Descuento (%)</label>
+                                                <input type="number" id="discount-amount" class="form-control" 
+                                                    min="0" max="100" value="0" step="0.01" 
+                                                    oninput="updateDiscountCalculation()">
+                                            </div>
+                                        </div>
+
+                                        <div id="discount-preview" class="discount-preview hidden">
+                                            <div class="discount-preview-item">
+                                                <span>Subtotal:</span>
+                                                <span>S/ <span id="preview-subtotal">0.00</span></span>
+                                            </div>
+                                            <div class="discount-preview-item">
+                                                <span>Descuento:</span>
+                                                <span>- S/ <span id="preview-discount">0.00</span></span>
+                                            </div>
+                                            <div class="discount-preview-item total">
+                                                <span>Total con descuento:</span>
+                                                <span>S/ <span id="preview-total">0.00</span></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="discount-actions">
+                                            <button type="button" class="btn btn-success btn-sm" onclick="applyDiscount()">
+                                                <i class="fas fa-check"></i> Aplicar Descuento
+                                            </button>
+                                            <button type="button" class="btn btn-danger btn-sm" onclick="cancelDiscount()">
+                                                <i class="fas fa-times"></i> Cancelar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Carrito de Compras -->
+                            <div class="shopping-cart-section">
+                                <h4><i class="fas fa-shopping-cart"></i> Carrito de Compras</h4>
+                                <div class="cart-container" id="cart-container">
+                                    <div class="empty-cart" id="empty-cart">
+                                        <i class="fas fa-shopping-cart"></i>
+                                        <p>No hay productos en el carrito</p>
+                                    </div>
+                                    <div class="cart-items" id="cart-items">
+                                        <!-- Los productos del carrito se mostrarán aquí -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sección de Envío -->
+                            <div class="shipping-section">
+                                <h4><i class="fas fa-truck"></i> Información de Envío</h4>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        <input type="checkbox" id="requires-shipping" onchange="toggleShippingSection()">
+                                        ¿Requiere envío a otra ciudad?
+                                    </label>
+                                </div>
+
+                                <div id="shipping-info-section" class="hidden">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Ciudad de Destino</label>
+                                            <select id="shipping-city" class="form-control" onchange="calculateShippingCost()">
+                                                <option value="">Seleccione ciudad</option>
+                                                <!-- Las ciudades se cargarán dinámicamente -->
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Dirección de Entrega</label>
+                                            <input type="text" id="shipping-address" class="form-control" 
+                                                   placeholder="Dirección completa para la entrega">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label">Referencia</label>
+                                            <input type="text" id="shipping-reference" class="form-control" 
+                                                   placeholder="Punto de referencia">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Teléfono de Contacto</label>
+                                            <input type="tel" id="shipping-phone" class="form-control" 
+                                                   placeholder="Teléfono para coordinaciones">
+                                        </div>
+                                    </div>
+
+                                    <div class="shipping-cost-preview">
+                                        <div class="cost-item">
+                                            <span>Costo de Envío:</span>
+                                            <span id="shipping-cost-display">S/ 0.00</span>
+                                        </div>
+                                        <div class="cost-item">
+                                            <span>Tiempo Estimado:</span>
+                                            <span id="shipping-time-display">-</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Código de Seguimiento Generado -->
+                                    <div class="tracking-code-generated hidden" id="tracking-code-section">
+                                        <div class="alert alert-info">
+                                            <i class="fas fa-qrcode"></i>
+                                            <strong>Código de Seguimiento Generado: </strong>
+                                            <span id="generated-tracking-code" class="tracking-code-badge"></span>
+                                            <small>Guarde este código para rastrear el envío</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sección de Métodos de Pago -->
+                            <div class="payment-section">
+                                <h4><i class="fas fa-money-bill-wave"></i> Método de Pago</h4>
+                                
+                                <div class="payment-methods">
+                                    <div class="payment-method selected" data-method="efectivo" onclick="selectPaymentMethod('efectivo')">
+                                        <i class="fas fa-money-bill-wave"></i>
+                                        <span>Efectivo</span>
+                                    </div>
+                                    <div class="payment-method" data-method="tarjeta" onclick="selectPaymentMethod('tarjeta')">
+                                        <i class="fas fa-credit-card"></i>
+                                        <span>Tarjeta</span>
+                                    </div>
+                                    <div class="payment-method" data-method="transferencia" onclick="selectPaymentMethod('transferencia')">
+                                        <i class="fas fa-university"></i>
+                                        <span>Transferencia</span>
+                                    </div>
+                                    <div class="payment-method" data-method="yape" onclick="selectPaymentMethod('yape')">
+                                        <i class="fas fa-mobile-alt"></i>
+                                        <span>Yape/Plin</span>
+                                    </div>
+                                </div>
+
+                                <!-- Selección de productos para pago parcial -->
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        <input type="checkbox" id="partial-payment-checkbox" onchange="togglePartialPayment()">
+                                        Pago parcial (seleccionar productos específicos)
+                                    </label>
+                                </div>
+
+                                <!-- Sección de Pagos Parciales -->
+                                <div id="partial-payment-section" class="partial-payment hidden">
+                                    <h5><i class="fas fa-shopping-cart"></i> Seleccionar Productos a Pagar</h5>
+                                    
+                                    <div class="product-selection" id="product-selection-list">
+                                        <!-- Los productos se agregarán aquí dinámicamente -->
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Monto a Pagar</label>
+                                        <div class="payment-input-group">
+                                            <input type="number" id="payment-amount" class="form-control" placeholder="0.00" step="0.01" min="0" oninput="calculateRemaining()">
+                                            <button type="button" class="btn btn-info" onclick="calculateRemaining()">
+                                                <i class="fas fa-calculator"></i> Calcular
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="payment-details">
+                                        <div class="total-row">
+                                            <span>Total a Pagar:</span>
+                                            <span>S/ <span id="selected-total">0.00</span></span>
+                                        </div>
+                                        <div class="total-row">
+                                            <span>Monto Ingresado:</span>
+                                            <span>S/ <span id="entered-amount">0.00</span></span>
+                                        </div>
+                                        <div class="total-row">
+                                            <span>Cambio:</span>
+                                            <span>S/ <span id="change-amount">0.00</span></span>
+                                        </div>
+                                        <div class="total-row">
+                                            <span>Saldo Pendiente:</span>
+                                            <span>S/ <span id="pending-amount">0.00</span></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Pago normal -->
+                                <div id="normal-payment-section">
+                                    <div class="form-group">
+                                        <label class="form-label">Monto Recibido</label>
+                                        <input type="number" id="amount-received" class="form-control" placeholder="0.00" step="0.01" min="0" oninput="calculateChange()">
+                                    </div>
+
+                                    <div class="payment-details">
+                                        <div class="total-row">
+                                            <span>Cambio:</span>
+                                            <span>S/ <span id="normal-change">0.00</span></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Totales -->
+                            <div class="totals-section mt-4">
+                                <div class="total-row">
+                                    <span>Subtotal:</span>
+                                    <span>S/ <span id="sale-subtotal">0.00</span></span>
+                                </div>
+                                <div class="total-row discount-row" style="display: none;">
+                                    <span>Descuento:</span>
+                                    <span>- S/ <span id="sale-discount">0.00</span></span>
+                                </div>
+                                <div class="total-row">
+                                    <span>IGV (0%):</span>
+                                    <span>S/ <span id="sale-igv">0.00</span></span>
+                                </div>
+                                <div class="total-row grand-total">
+                                    <span>TOTAL:</span>
+                                    <span>S/ <span id="sale-total">0.00</span></span>
+                                </div>
+                            </div>
+
+                            <div class="text-right mt-4">
+                                <button class="btn btn-success" id="complete-sale-btn" onclick="completeSale()">
+                                    <i class="fas fa-check-circle"></i> Completar Venta
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pending Sales Section -->
+                <div id="pending-sales-section" class="section hidden">
+                    <div class="section-header">
+                        <h2><i class="fas fa-clock"></i> Ventas Pendientes y Separadas</h2>
+                        <div class="header-actions">
+                            <button class="btn btn-info" onclick="exportPendingSales()">
+                                <i class="fas fa-file-export"></i> Exportar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filtros -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-filter"></i> Filtros</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="filter-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Estado</label>
+                                    <select id="pending-status-filter" class="form-control" onchange="filterPendingSales()">
+                                        <option value="all">Todos los estados</option>
+                                        <option value="Separado">Separado</option>
+                                        <option value="Parcial">Pago Parcial</option>
+                                        <option value="Entregado">Entregado</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Cliente</label>
+                                    <input type="text" id="pending-client-filter" class="form-control" 
+                                        placeholder="Buscar por cliente..." oninput="filterPendingSales()">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Fecha</label>
+                                    <input type="date" id="pending-date-filter" class="form-control" onchange="filterPendingSales()">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Producto</label>
+                                    <input type="text" id="pending-product-filter" class="form-control" 
+                                        placeholder="Buscar por producto..." oninput="filterPendingSales()">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resumen de Ventas Pendientes -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon pending-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-pending-sales">0</h3>
+                                <p>Total Pendientes</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon amount-icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-pending-amount">S/ 0.00</h3>
+                                <p>Monto Pendiente</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon delivered-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-delivered">0</h3>
+                                <p>Entregadas</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon overdue-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="overdue-sales">0</h3>
+                                <p>Vencidas</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Ventas Pendientes -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-list"></i> Lista de Ventas Pendientes</h3>
+                            <div class="card-actions">
+                                <input type="text" id="pending-search" class="form-control search-input" 
+                                    placeholder="🔍 Buscar en pendientes..." oninput="filterPendingSales()">
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Cliente</th>
+                                            <th>Fecha Separación</th>
+                                            <th>Productos</th>
+                                            <th>Total</th>
+                                            <th>Pagado</th>
+                                            <th>Pendiente</th>
+                                            <th>Estado</th>
+                                            <th>Vencimiento</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="pending-sales-table-body">
+                                        <tr>
+                                            <td colspan="10" class="empty-state">
+                                                <i class="fas fa-clock"></i>
+                                                <p>No hay ventas pendientes</p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shipping Control Section -->
+                <!-- Shipping Control Section -->
+<div id="shipping-section" class="section hidden">
+    <div class="section-header">
+        <h2><i class="fas fa-shipping-fast"></i> Control de Envíos</h2>
+        <div class="header-actions">
+            <button class="btn btn-info" onclick="exportShippingReport()">
+                <i class="fas fa-file-export"></i> Exportar
+            </button>
+            <button class="btn btn-primary" onclick="showShippingConfigModal()">
+                <i class="fas fa-cog"></i> Configurar Ciudades
+            </button>
+        </div>
+    </div>
+
+    <!-- Estadísticas de Envíos -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon shipping-pending-icon">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="total-pending-shipping">0</h3>
+                <p>Envíos Pendientes</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon shipping-transit-icon">
+                <i class="fas fa-truck"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="total-in-transit">0</h3>
+                <p>En Tránsito</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon shipping-delivered-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="total-shipping-delivered">0</h3>
+                <p>Entregados</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon shipping-cities-icon">
+                <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="stat-info">
+                <h3 id="total-cities">0</h3>
+                <p>Ciudades Activas</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filtros Rápidos -->
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-filter"></i> Filtros Rápidos</h3>
+        </div>
+        <div class="card-body">
+            <div class="shipping-filters">
+                <div class="filter-buttons">
+                    <button class="btn btn-outline-primary active" onclick="filterShipping('all')">
+                        Todos (<span id="count-all">0</span>)
+                    </button>
+                    <button class="btn btn-outline-warning" onclick="filterShipping('pending')">
+                        Pendientes (<span id="count-pending">0</span>)
+                    </button>
+                    <button class="btn btn-outline-info" onclick="filterShipping('transit')">
+                        En Tránsito (<span id="count-transit">0</span>)
+                    </button>
+                    <button class="btn btn-outline-success" onclick="filterShipping('delivered')">
+                        Entregados (<span id="count-delivered">0</span>)
+                    </button>
+                    <button class="btn btn-outline-danger" onclick="filterShipping('cancelled')">
+                        Cancelados (<span id="count-cancelled">0</span>)
+                    </button>
+                </div>
+                
+                <div class="filter-advanced">
+                    <div class="form-group">
+                        <label class="form-label">Buscar por código o cliente:</label>
+                        <input type="text" id="shipping-search" class="form-control" 
+                               placeholder="🔍 Código, cliente, ciudad..." oninput="searchShipping()">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ciudad:</label>
+                        <select id="shipping-city-filter" class="form-control" onchange="filterByCity()">
+                            <option value="all">Todas las ciudades</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lista de Envíos -->
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-list"></i> Control de Envíos</h3>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="shipping-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 8%;">ID Venta</th>
+                            <th style="width: 20%;">Cliente</th>
+                            <th style="width: 12%;">Productos</th>
+                            <th style="width: 15%;">Ciudad</th>
+                            <th style="width: 15%;">Dirección</th>
+                            <th style="width: 8%;">Fecha</th>
+                            <th style="width: 10%;">Código</th>
+                            <th style="width: 8%;">Estado</th>
+                            <th style="width: 14%;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="shipping-table-body">
+                        <!-- Los datos se cargarán dinámicamente aquí -->
+                        <tr>
+                            <td colspan="9" class="empty-state">
+                                <i class="fas fa-shipping-fast"></i>
+                                <p>Cargando envíos...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mapa de Envíos (Opcional) -->
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-map"></i> Distribución de Envíos por Ciudad</h3>
+        </div>
+        <div class="card-body">
+            <div id="shipping-map" class="shipping-map">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <p>Mapa de distribución de envíos</p>
+                    <small>Aquí se mostraría un mapa con los envíos por ciudad</small>
+                </div>
+            </div>
+            <div class="cities-distribution" id="cities-distribution">
+                <!-- La distribución por ciudades se cargará aquí -->
+            </div>
+        </div>
+    </div>
+</div>
+
+                <!-- Clients Section -->
+                <div id="clients-section" class="section hidden">
+                    <div class="section-header">
+                        <h2><i class="fas fa-users"></i> Gestión de Clientes</h2>
+                        <button class="btn btn-primary" id="add-client-btn">
+                            <i class="fas fa-plus"></i> Agregar Cliente
+                        </button>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-users"></i> Lista de Clientes</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>DNI</th>
+                                            <th>Nombre</th>
+                                            <th>Email</th>
+                                            <th>Teléfono</th>
+                                            <th>Tipo</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="clients-table-body">
+                                        <tr>
+                                            <td colspan="7" class="empty-state">
+                                                <i class="fas fa-users"></i>
+                                                <p>Cargando clientes...</p>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+               <!-- Reports Section -->
+                <div id="reports-section" class="section hidden">
+                    <div class="section-header">
+                        <h2><i class="fas fa-chart-bar"></i> Reportes y Estadísticas</h2>
+                        <div class="action-buttons">
+                            <button class="btn btn-success" onclick="generateReport('daily')">
+                                <i class="fas fa-file-export"></i> Exportar PDF
+                            </button>
+                            <button class="btn btn-primary" onclick="refreshReports()">
+                                <i class="fas fa-sync-alt"></i> Actualizar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Filtros de Reportes -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-filter"></i> Filtros de Reportes</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Tipo de Reporte</label>
+                                    <select id="report-type" class="form-control" onchange="changeReportType()">
+                                        <option value="sales">Ventas</option>
+                                        <option value="products">Productos</option>
+                                        <option value="clients">Clientes</option>
+                                        <option value="inventory">Inventario</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Período</label>
+                                    <select id="report-period" class="form-control" onchange="loadReportsData()">
+                                        <option value="today">Hoy</option>
+                                        <option value="week">Esta Semana</option>
+                                        <option value="month" selected>Este Mes</option>
+                                        <option value="quarter">Este Trimestre</option>
+                                        <option value="year">Este Año</option>
+                                        <option value="custom">Personalizado</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" id="custom-date-range" style="display: none;">
+                                    <label class="form-label">Rango de Fechas</label>
+                                    <div style="display: flex; gap: 10px;">
+                                        <input type="date" id="start-date" class="form-control">
+                                        <input type="date" id="end-date" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Estadísticas Principales -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-revenue">S/ 0.00</h3>
+                                <p>Ingresos Totales</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-sales-count">0</h3>
+                                <p>Ventas Realizadas</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-products-sold">0</h3>
+                                <p>Productos Vendidos</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="unique-clients">0</h3>
+                                <p>Clientes Únicos</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gráficos y Visualizaciones -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-line"></i> Tendencia de Ventas</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="sales-chart-container">
+                                <canvas id="sales-chart" width="400" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reporte de Productos Más Vendidos -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-trophy"></i> Productos Más Vendidos</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Producto</th>
+                                            <th>Cantidad Vendida</th>
+                                            <th>Ingresos</th>
+                                            <th>% del Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="top-products-body">
+                                        <!-- Los datos se cargarán aquí -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Métodos de Pago -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-credit-card"></i> Métodos de Pago</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="payment-methods-stats">
+                                <div id="payment-chart-container">
+                                    <canvas id="payment-chart" width="300" height="300"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ventas por Categoría -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-tags"></i> Ventas por Categoría</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Categoría</th>
+                                            <th>Ventas</th>
+                                            <th>Ingresos</th>
+                                            <th>Productos Vendidos</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="category-sales-body">
+                                        <!-- Los datos se cargarán aquí -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reporte de Clientes -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-users"></i> Clientes Más Activos</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Cliente</th>
+                                            <th>Compras</th>
+                                            <th>Total Gastado</th>
+                                            <th>Última Compra</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="top-clients-body">
+                                        <!-- Los datos se cargarán aquí -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alertas de Stock -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-exclamation-triangle"></i> Alertas de Inventario</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="stock-alerts-container">
+                                <!-- Las alertas se cargarán aquí -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+    <!-- Modal Detalles de Envío -->
+    <div id="shipping-details-modal" class="modal">
+        <div class="modal-dialog" style="max-width: 800px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-shipping-fast"></i> Detalles del Envío</h3>
+                    <button class="btn-close close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="shipping-details-container" id="shipping-details-content">
+                        <!-- Los detalles se cargarán dinámicamente -->
+                    </div>
+                    
+                    <!-- Código de Seguimiento -->
+                    <div class="tracking-section">
+                        <h4><i class="fas fa-qrcode"></i> Código de Seguimiento</h4>
+                        <div class="tracking-code-display">
+                            <div class="tracking-code" id="tracking-code-display">
+                                <!-- Código se mostrará aquí -->
+                            </div>
+                            <button class="btn btn-info btn-sm" onclick="copyTrackingCode()">
+                                <i class="fas fa-copy"></i> Copiar Código
+                            </button>
+                            <button class="btn btn-success btn-sm" onclick="printTrackingCode()">
+                                <i class="fas fa-print"></i> Imprimir
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Historial de Estados -->
+                    <div class="shipping-timeline">
+                        <h4><i class="fas fa-history"></i> Historial del Envío</h4>
+                        <div id="shipping-timeline-content">
+                            <!-- Timeline se cargará aquí -->
+                        </div>
+                    </div>
+
+                    <!-- Actualizar Estado -->
+                    <div class="update-status-section">
+                        <h4><i class="fas fa-edit"></i> Actualizar Estado</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Nuevo Estado</label>
+                                <select id="shipping-status-update" class="form-control">
+                                    <option value="pending">Pendiente</option>
+                                    <option value="preparing">Preparando</option>
+                                    <option value="transit">En Tránsito</option>
+                                    <option value="delivered">Entregado</option>
+                                    <option value="cancelled">Cancelado</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Fecha Actualización</label>
+                                <input type="datetime-local" id="status-update-date" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Observaciones</label>
+                            <textarea id="status-update-notes" class="form-control" rows="3" 
+                                      placeholder="Observaciones sobre el estado del envío..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" onclick="updateShippingStatus()">
+                        <i class="fas fa-save"></i> Actualizar Estado
+                    </button>
+                    <button class="btn btn-warning" onclick="sendTrackingSMS()">
+                        <i class="fas fa-sms"></i> Enviar SMS
+                    </button>
+                    <button class="btn btn-info" onclick="generateShippingLabel()">
+                        <i class="fas fa-tag"></i> Etiqueta
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Configuración de Ciudades -->
+    <div id="shipping-config-modal" class="modal">
+        <div class="modal-dialog" style="max-width: 700px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-cog"></i> Configurar Ciudades de Envío</h3>
+                    <button class="btn-close close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="config-section">
+                        <h4><i class="fas fa-plus-circle"></i> Agregar Nueva Ciudad</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Nombre de la Ciudad</label>
+                                <input type="text" id="new-city-name" class="form-control" 
+                                       placeholder="Ej: Huancayo, Lima, Arequipa...">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Costo de Envío (S/)</label>
+                                <input type="number" id="new-city-cost" class="form-control" 
+                                       step="0.01" min="0" placeholder="0.00">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tiempo de Entrega Estimado</label>
+                            <input type="text" id="new-city-time" class="form-control" 
+                                   placeholder="Ej: 2-3 días, 1 semana...">
+                        </div>
+                        <button class="btn btn-primary" onclick="addNewCity()">
+                            <i class="fas fa-plus"></i> Agregar Ciudad
+                        </button>
+                    </div>
+
+                    <div class="cities-list-section">
+                        <h4><i class="fas fa-list"></i> Ciudades Configuradas</h4>
+                        <div id="cities-list" class="cities-list">
+                            <!-- Lista de ciudades se cargará aquí -->
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-success" onclick="saveShippingConfig()">
+                        <i class="fas fa-save"></i> Guardar Configuración
+                    </button>
+                    <button class="btn btn-danger" onclick="hideShippingConfigModal()">
+                        Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<!-- Modal Cliente -->
+<div id="client-modal" class="modal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="client-form-title">Agregar Cliente</h3>
+                <button class="btn-close close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="client-form">
+                    <div class="form-group">
+                        <label class="form-label">DNI</label>
+                        <div class="input-with-button">
+                            <input type="text" id="client-dni" class="form-control" maxlength="8" required>
+                            <button type="button" class="btn btn-info" id="search-dni-btn" onclick="searchDNI()">
+                                <i class="fas fa-search"></i> Buscar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Nombre Completo</label>
+                        <input type="text" id="client-name" class="form-control" required readonly>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" id="client-email" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Teléfono</label>
+                            <input type="tel" id="client-phone" class="form-control">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Dirección</label>
+                        <input type="text" id="client-address" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tipo de Cliente</label>
+                        <select id="client-type" class="form-control">
+                            <option value="regular">Regular</option>
+                            <option value="premium">Premium</option>
+                            <option value="corporativo">Corporativo</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="saveClient()">Guardar Cliente</button>
+                <button class="btn btn-danger" onclick="hideClientForm()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Producto -->
+<div id="product-modal" class="modal">
+    <div class="modal-dialog modal-dialog-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="product-form-title">Agregar Producto</h3>
+                <button class="btn-close close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+
+                <!-- ASISTENTE IA -->
+                <div class="ia-box">
+                    <label class="form-label">✨ Asistente IA — Rellenar automáticamente</label>
+                    <div class="input-with-button">
+                        <input type="text" id="ia-product-query" class="form-control" placeholder="Ej: Anua Heartleaf 77% Toner" autocomplete="off">
+                        <button type="button" class="btn btn-primary" id="ia-product-search-btn"><i class="fas fa-search"></i> Buscar</button>
+                    </div>
+                    <small id="ia-product-status" class="form-text"></small>
+                </div>
+
+                <form id="product-form">
+
+                    <h4 class="form-section-title">Información básica</h4>
+                    <div class="form-group">
+                        <label class="form-label">Nombre del producto *</label>
+                        <input type="text" id="product-name" class="form-control" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Marca *</label>
+                            <input type="text" id="product-brand" class="form-control" placeholder="Ej: Anua">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Modelo / Línea</label>
+                            <input type="text" id="product-model" class="form-control" placeholder="Ej: Heartleaf 77%">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Categoría *</label>
+                            <select id="product-category" class="form-control" required>
+                                <option value="">Seleccione categoría</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tipo de piel</label>
+                            <select id="product-skin" class="form-control">
+                                <option value="Todas">Todas</option>
+                                <option value="Normal">Normal</option>
+                                <option value="Seca">Seca</option>
+                                <option value="Grasa">Grasa</option>
+                                <option value="Mixta">Mixta</option>
+                                <option value="Sensible">Sensible</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Volumen</label>
+                            <input type="text" id="product-volume" class="form-control" placeholder="Ej: 40ml">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Preocupación principal</label>
+                            <input type="text" id="product-concern" class="form-control" placeholder="Ej: Acné, Manchas">
+                        </div>
+                    </div>
+
+                    <h4 class="form-section-title">Precios y stock</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Tipo de venta</label>
+                            <select id="product-sale-type" class="form-control" onchange="togglePreorder()">
+                                <option value="stock">En stock</option>
+                                <option value="preorder">Preventa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Precio actual (S/) *</label>
+                            <input type="number" id="product-price" class="form-control" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Precio anterior (S/)</label>
+                            <input type="number" id="product-old-price" class="form-control" step="0.01" min="0" placeholder="Solo si está en oferta">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Costo (S/)</label>
+                            <input type="number" id="product-cost" class="form-control" step="0.01" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" id="product-stock-label">Stock</label>
+                            <input type="number" id="product-stock" class="form-control" min="0" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Stock mínimo</label>
+                            <input type="number" id="product-min-stock" class="form-control" min="0" value="5">
+                        </div>
+                    </div>
+                    <div class="form-group" id="product-preorder-eta-wrap" style="display:none">
+                        <label class="form-label">Tiempo de espera (preventa)</label>
+                        <input type="text" id="product-preorder-eta" class="form-control" placeholder="Ej: 15-20 días hábiles">
+                    </div>
+                    <div class="form-group" id="product-preorder-note-wrap" style="display:none">
+                        <label class="form-label">Nota de preventa</label>
+                        <textarea id="product-preorder-note" class="form-control" rows="2"></textarea>
+                    </div>
+
+                    <h4 class="form-section-title">Detalles adicionales</h4>
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label class="form-label">Descripción</label>
+                            <button type="button" class="btn btn-info btn-sm" id="ia-rewrite-btn">✍️ Reescribir con IA</button>
+                        </div>
+                        <textarea id="product-description" class="form-control" rows="4"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Modo de uso</label>
+                            <textarea id="product-usage" class="form-control" rows="4"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Ingredientes clave</label>
+                            <textarea id="product-ingredients" class="form-control" rows="4"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Enlace de TikTok</label>
+                        <input type="url" id="product-tiktok" class="form-control" placeholder="https://www.tiktok.com/...">
+                    </div>
+
+                    <h4 class="form-section-title">Imagen del producto</h4>
+                    <div class="form-group">
+                        <input type="file" id="product-image-file" class="form-control" accept="image/*" onchange="previewImage(this)">
+                        <small class="form-text">Formatos: JPG, PNG, GIF (Máx. 2MB). La IA también puede traer una.</small>
+                    </div>
+                    <div class="image-preview" id="image-preview" style="display:none">
+                        <img id="preview-image" src="" alt="Vista previa">
+                        <button type="button" class="btn btn-danger btn-sm" onclick="removeImage()">
+                            <i class="fas fa-trash"></i> Quitar imagen
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="saveProduct()">Guardar Producto</button>
+                <button class="btn btn-danger" onclick="hideProductForm()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal Categoría -->
+<div id="category-modal" class="modal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="category-form-title">Agregar Categoría</h3>
+                <button class="btn-close close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="category-form">
+                    <div class="form-group">
+                        <label class="form-label">Nombre de la Categoría</label>
+                        <input type="text" id="category-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Descripción</label>
+                        <textarea id="category-description" class="form-control" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="saveCategory()">Guardar Categoría</button>
+                <button class="btn btn-danger" onclick="hideCategoryForm()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Recibo -->
+<div id="sale-receipt-modal" class="modal">
+    <div class="modal-dialog" style="max-width: 800px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-receipt"></i> Comprobante de Venta</h3>
+                <button class="btn-close close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="receipt-content">
+                    <!-- El recibo se cargará aquí -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success" onclick="printReceipt()">
+                    <i class="fas fa-print"></i> Imprimir
+                </button>
+                <button class="btn btn-danger" onclick="closeReceiptModal()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Ajuste de Stock -->
+<div id="stock-adjustment-modal" class="modal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-exchange-alt"></i> Ajustar Stock</h3>
+                <button class="btn-close close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="stock-adjustment-form">
+                    <div class="form-group">
+                        <label class="form-label">Producto</label>
+                        <select id="adjustment-product" class="form-control" onchange="loadProductStockInfo()" required>
+                            <option value="">Seleccione producto</option>
+                        </select>
+                    </div>
+                    
+                    <div id="stock-info-card" class="info-card" style="display: none;">
+                        <h5>Información Actual</h5>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>Stock Actual:</label>
+                                <span id="current-stock">0</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Stock Mínimo:</label>
+                                <span id="min-stock">0</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Valor Unitario:</label>
+                                <span id="unit-value">S/ 0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Tipo de Ajuste</label>
+                        <select id="adjustment-type" class="form-control" required>
+                            <option value="increment">Incrementar Stock</option>
+                            <option value="decrement">Reducir Stock</option>
+                            <option value="set">Establecer Stock Exacto</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Cantidad</label>
+                        <input type="number" id="adjustment-quantity" class="form-control" min="1" value="1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Motivo del Ajuste</label>
+                        <select id="adjustment-reason" class="form-control" onchange="toggleAdjustmentReason()" required>
+                            <option value="">Seleccione motivo</option>
+                            <option value="inventario">Conteo de inventario</option>
+                            <option value="daño">Producto dañado</option>
+                            <option value="devolucion">Devolución de cliente</option>
+                            <option value="error">Error en registro</option>
+                            <option value="other">Otro</option>
+                        </select>
+                    </div>
+                    
+                    <div id="custom-adjustment-container" style="display: none;">
+                        <div class="form-group">
+                            <label class="form-label">Motivo personalizado</label>
+                            <input type="text" id="custom-adjustment-reason" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Observaciones</label>
+                        <textarea id="adjustment-notes" class="form-control" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="applyStockAdjustment()">Aplicar Ajuste</button>
+                <button class="btn btn-danger" onclick="hideStockAdjustmentModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Entrada de Inventario -->
+<div id="inventory-entry-modal" class="modal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus-circle"></i> Entrada de Inventario</h3>
+                <button class="btn-close close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="inventory-entry-form">
+                    <div class="form-group">
+                        <label class="form-label">Producto</label>
+                        <select id="entry-product" class="form-control" onchange="loadProductCostInfo()" required>
+                            <option value="">Seleccione producto</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Cantidad</label>
+                        <input type="number" id="entry-quantity" class="form-control" min="1" value="1" required oninput="calculateEntryTotalCost()">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Costo Unitario (S/)</label>
+                            <input type="number" id="entry-unit-cost" class="form-control" step="0.01" min="0" required oninput="calculateEntryTotalCost()">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Costo Total (S/)</label>
+                            <input type="number" id="entry-total-cost" class="form-control" step="0.01" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Proveedor</label>
+                        <input type="text" id="entry-supplier" class="form-control">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">N° Factura/Guía</label>
+                            <input type="text" id="entry-invoice" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Fecha</label>
+                            <input type="date" id="entry-date" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Observaciones</label>
+                        <textarea id="entry-notes" class="form-control" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="saveInventoryEntry()">Guardar Entrada</button>
+                <button class="btn btn-danger" onclick="hideInventoryEntryModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Gestión Venta Pendiente -->
+<div id="pending-sale-modal" class="modal">
+    <div class="modal-dialog" style="max-width: 900px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Gestionar Venta Pendiente</h3>
+                <button class="btn-close close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="pending-sale-details">
+                    <!-- Detalles de la venta -->
+                </div>
+                
+                <div class="management-section">
+                    <h4>Gestión de Pago</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Pago Adicional (S/)</label>
+                            <input type="number" id="additional-payment" class="form-control" step="0.01" min="0" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Método de Pago</label>
+                            <select id="additional-payment-method" class="form-control">
+                                <option value="efectivo">Efectivo</option>
+                                <option value="tarjeta">Tarjeta</option>
+                                <option value="transferencia">Transferencia</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Notas del Pago</label>
+                        <textarea id="payment-notes" class="form-control" rows="2"></textarea>
+                    </div>
+                </div>
+                
+                <div class="management-section">
+                    <h4>Gestión de Entrega</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Estado de Entrega</label>
+                            <select id="delivery-status" class="form-control" onchange="toggleDeliveryFields()">
+                                <option value="pending">Pendiente</option>
+                                <option value="preparing">Preparando</option>
+                                <option value="transit">En Tránsito</option>
+                                <option value="delivered">Entregado</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Fecha de Entrega</label>
+                            <input type="date" id="delivery-date" class="form-control">
+                        </div>
+                    </div>
+                    <div id="delivery-notes-container" style="display: none;">
+                        <div class="form-group">
+                            <label class="form-label">Notas de Entrega</label>
+                            <textarea id="delivery-notes" class="form-control" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="history-section">
+                    <h4>Historial</h4>
+                    <div id="sale-history-timeline" class="timeline">
+                        <!-- Timeline se cargará aquí -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success" onclick="savePendingSaleManagement()">
+                    <i class="fas fa-save"></i> Guardar Gestión
+                </button>
+                <button class="btn btn-primary" onclick="markAsDelivered()">
+                    <i class="fas fa-check"></i> Marcar como Entregado
+                </button>
+                <button class="btn btn-warning" onclick="printPendingSaleReceipt()">
+                    <i class="fas fa-print"></i> Imprimir Recibo
+                </button>
+                <button class="btn btn-danger" onclick="cancelPendingSale()">
+                    <i class="fas fa-times"></i> Cancelar Venta
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+    <div class="vsb-login" id="vsbLogin">
+  <form class="vsb-login-card" id="vsbLoginForm">
+    <img class="login-logo" src="logo.png" alt="">
+    <h2>SkinBri Shop</h2>
+    <p>Acceso solo para personal autorizado</p>
+    <input type="text" id="vsbUser" placeholder="Usuario" autocomplete="username" required>
+    <input type="password" id="vsbPass" placeholder="Contraseña" autocomplete="current-password" required>
+    <button type="submit" class="btn btn-primary" id="vsbLoginBtn">Ingresar</button>
+    <small id="vsbLoginMsg" role="alert"></small>
+  </form>
+</div>
+<script src="admin-login.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="admin-ui.js"></script>
+<script src="admin-clientes.js"></script>
+<script src="admin-formularios.js?v=1"></script>
+<script src="ventas-mejoras.js?v=2"></script>
+</body>
+</html>

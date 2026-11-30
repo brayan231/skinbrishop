@@ -1,0 +1,10 @@
+/* Estilos de Administración (antes dentro de vsb-extras.js) */
+  .sidebar,.sidebar-nav{overflow-y:auto!important;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+  .vx-label{margin:14px 16px 6px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+  .vx-link{display:flex;align-items:center;gap:12px;padding:11px 16px;margin-bottom:4px;border-left:3px solid transparent;border-radius:var(--radius-lg);color:var(--sidebar-text);text-decoration:none;font-size:15px;font-weight:500;position:relative;transition:all var(--transition-base)}
+  .vx-link i{width:20px;text-align:center}.vx-link:hover{background:var(--sidebar-hover);color:#fff}
+  .vx-link.active{background:var(--sidebar-hover);color:#fff;border-left-color:var(--sidebar-active);font-weight:600}
+  .vx-link.vx-alert::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--danger);margin-left:auto}
+  .vx-sub{color:var(--gray-600);margin:-8px 0 18px;font-size:14px}
+  .vx-month{max-width:220px}.vx-diff{padding:10px 14px;border-radius:var(--radius-md);background:var(--gray-100);font-weight:700}
+  .vx-neg{color:var(--danger);font-weight:700}.vx-pos{color:var(--success);font-weight:700}
